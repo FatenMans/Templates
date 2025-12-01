@@ -1,0 +1,20 @@
+{
+	"name": "Demo test", 
+	"description": "A responsive multi-purpose theme based on the Bulma CSS framework",
+	"author": "pw",
+	"license": "MIT",
+	"tooltips": {
+		
+	} ,
+	"home": {
+		"label": "Home",
+		"fields": {
+			"menuList": {
+			"type": "textarea",
+			"label": "Menu (JSON)",
+			"hint": "Insère ici la liste complète du menu en JSON"
+			}
+		}
+		}
+
+}
