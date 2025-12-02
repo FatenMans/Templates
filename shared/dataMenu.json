@@ -1,0 +1,48 @@
+[
+    {
+        "category": "Starter",
+        "image": "/packages/module/restaurant/assets/img/menu/starter.png",
+        "items": [
+            {
+                "title": "Market salad",
+                "description": "Fresh vegetables, citrus dressing",
+                "image": "/packages/module/restaurant/assets/img/menu/salad.png",
+                "prices": {
+                    "option1": "$8",
+                    "option2": "$10"
+                },
+                "extra": "Gluten-free"
+            }
+        ]
+    },
+    {
+        "category": "cat 2",
+        "image": "",
+        "items": [
+            {
+                "title": "pro",
+                "description": "1",
+                "extra": "55",
+                "prices": {
+                    "option1": "2",
+                    "option2": "5"
+                }
+            }
+        ]
+    },
+    {
+        "category": "cat 3",
+        "image": "",
+        "items": [
+            {
+                "title": "t3",
+                "description": "t3",
+                "extra": "t3",
+                "prices": {
+                    "option1": "2",
+                    "option2": "3"
+                }
+            }
+        ]
+    }
+]

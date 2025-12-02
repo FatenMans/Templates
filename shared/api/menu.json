@@ -1,0 +1,18 @@
+[
+    {
+        "category": "Starter",
+        "image": "/packages/module/restaurant/assets/img/menu/starter.png",
+        "items": [
+            {
+                "title": "Market salad",
+                "description": "Fresh vegetables, citrus dressing",
+                "image": "/packages/module/restaurant/assets/img/menu/salad.png",
+                "prices": {
+                    "option1": "$8",
+                    "option2": "$10"
+                },
+                "extra": "Gluten-free"
+            }
+        ]
+    }
+]

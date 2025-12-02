@@ -157,6 +157,10 @@ class Composer {
 		set_time_limit(-1);
 		ini_set('memory_limit', -1);
 
+		if (!class_exists(StringInput::class) || !class_exists(Application::class)) {
+			return $this->execComposer($command, $getBuffer);
+		}
+
 		$input = new StringInput($command);
 		$output = new BufferedOutput();
 		$application = new Application();
@@ -180,21 +184,7 @@ class Composer {
 				return 'The exec() function is disabled in your php.ini file!';
 			}
 
-			$binFinder = new PhpExecutableFinder();
-			$php = $binFinder->find();
-			$phar = $this->getInstallDir() . '/composer.phar';
-			$exitCode = null;
-
-			@exec("$php $phar $command 2>&1", $output, $exitCode);
-			$buffer = implode("\n", $output);
-
-			Debug::log("$php $phar $command", 'Use exec() function as fallback');
-			Debug::log($exitCode, 'exec() exit code');
-			Debug::log($buffer, 'exec() buffer');
-
-			if ($exitCode !== 0) {
-				return $e->getMessage();
-			}
+			return $this->execComposer($command, $getBuffer, $e);
 		}
 
 		$bufferNoWarning = preg_replace('/\<warning\>.*?\<\/warning\>\s*/is', '', $buffer);
@@ -207,6 +197,33 @@ class Composer {
 		}
 
 		return '';
+	}
+
+	private function execComposer(string $command, bool $getBuffer = false, \Exception $exception = null) {
+		if (!function_exists('exec')) {
+			return 'exec() disabled';
+		}
+
+		$binFinder = new PhpExecutableFinder();
+		$php = $binFinder->find();
+		if (!$php) {
+			$php = PHP_BINARY;
+		}
+
+		$phar = $this->getInstallDir() . '/composer.phar';
+		$output = [];
+		$exitCode = null;
+		@exec("$php $phar $command 2>&1", $output, $exitCode);
+		$buffer = implode("\n", $output);
+		Debug::log("$php $phar $command", 'Use exec() function as fallback');
+		Debug::log($exitCode, 'exec() exit code');
+		Debug::log($buffer, 'exec() buffer');
+
+		if ($exitCode !== 0) {
+			return $exception ? $exception->getMessage() : $buffer;
+		}
+
+		return $getBuffer ? $buffer : '';
 	}
 
 	/**

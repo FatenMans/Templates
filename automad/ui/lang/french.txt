@@ -1422,4 +1422,77 @@ sys_user_you: Tue
 
 -
 
-theme_readme_alert: Cliquez ici pour lire la documentation du thème actif!
+menu_resto_title: Menu Resto
+
+-
+
+menu_resto_description: Bienvenue dans le gestionnaire de menus restaurant.
+
+-
+
+menu_resto_placeholder: Cette page servira aux futures op�rations menu.
+
+-
+menu_resto_categories: Cat�gories du menu
+
+-
+
+menu_resto_editor_title: �diteur de cat�gorie
+
+-
+
+menu_resto_items_title: Liste des items
+
+-
+
+menu_resto_add_category: Ajouter une cat�gorie
+
+-
+
+menu_resto_add_item: Ajouter un item
+
+-
+
+menu_resto_label_category: Nom de la cat�gorie
+
+-
+
+menu_resto_label_image: Image de la cat�gorie
+
+-
+
+menu_resto_cancel: Annuler
+
+-
+
+menu_resto_save: Enregistrer le menu
+
+-
+
+menu_resto_remove_item: Supprimer l'item
+
+-
+
+menu_resto_loading: Chargement du menu...
+
+menu_resto_empty: Aucune categorie pour le moment.
+
+-
+menu_resto_select_image: Sélectionner une image
+
+-
+
+menu_resto_browse_files: Parcourir les fichiers
+
+menu_resto_link_image: Lier une image
+
+-
+menu_resto_items_hint: Gérez les informations des éléments par catégorie.
+menu_resto_item_title: Titre de l'item
+menu_resto_item_description: Description
+menu_resto_item_price1: Prix principal
+menu_resto_item_price2: Prix secondaire
+menu_resto_item_extra: Informations complémentaires
+menu_resto_edit: Éditer
+menu_resto_delete: Supprimer
+confirm_delete: Êtes-vous sûr de vouloir supprimer cet élément ?

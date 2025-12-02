@@ -122,6 +122,12 @@ class Sidebar {
 										{$fn(Text::get('shared_title'))}
 									</a>
 								</li>
+								<li class="{$active((Request::query('view') == 'MenuResto'))}">
+									<a href="?view=MenuResto">
+										<i class="uk-icon-cutlery uk-icon-justify"></i>&nbsp;
+										{$fn(Text::get('menu_resto_title'))}
+									</a>
+								</li>
 								<li class="{$active((Request::query('view') == 'Packages'))}">
 									<a href="?view=Packages">
 										<i class="uk-icon-download uk-icon-justify"></i>&nbsp;
