@@ -1684,19 +1684,30 @@ menu_resto_remove_item: Remove item
 -
 
 menu_resto_loading: Loading menu...
+-
 menu_resto_empty: No categories yet.
+-
 menu_resto_select_image: Select image
+-
 menu_resto_browse_files: Browse files
+-
 menu_resto_link_image: Link an image
+-
 menu_resto_items_hint: Manage item metadata per category.
+-
 menu_resto_item_title: Item title
+-
 menu_resto_item_description: Description
+-
 menu_resto_item_price1: Main price
+-
 menu_resto_item_price2: Secondary price
+-
 menu_resto_item_extra: Extra information
+-
 menu_resto_edit: Edit
+-
 menu_resto_delete: Delete
-
+-
 confirm_delete: Are you sure you want to delete this entry?
-
 -

@@ -1488,11 +1488,20 @@ menu_resto_link_image: Lier une image
 
 -
 menu_resto_items_hint: Gérez les informations des éléments par catégorie.
+-
 menu_resto_item_title: Titre de l'item
+-
 menu_resto_item_description: Description
+-
 menu_resto_item_price1: Prix principal
+-
 menu_resto_item_price2: Prix secondaire
+-
 menu_resto_item_extra: Informations complémentaires
+-
 menu_resto_edit: Éditer
+-
 menu_resto_delete: Supprimer
+-
 confirm_delete: Êtes-vous sûr de vouloir supprimer cet élément ?
+-

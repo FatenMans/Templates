@@ -123,6 +123,8 @@ abstract class AbstractView {
 				<script type="text/javascript" src="{$fn(AM_BASE_URL)}/automad/dist/automad.min.js?v=$versionSanitized"></script>
 				{$fn(BlockSnippetArrays::render())}
 				{$fn(EditorTextModules::render())}
+				<link href="{$fn(AM_BASE_URL)}/automad/dist/bootstrap.min.css" rel="stylesheet">
+				<script src="{$fn(AM_BASE_URL)}/automad/dist/bootstrap.bundle.min.js"></script>
 			</head>
 			<body>
 				{$fn($this->navbar())}
