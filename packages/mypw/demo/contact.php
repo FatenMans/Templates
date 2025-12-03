@@ -1,10 +1,18 @@
 <?php defined('AUTOMAD') or die('Direct access not permitted!'); ?>
-<@ snippets/header.php @>
-
- 
 <?php
- 
+use Automad\System\Mail;
+
+$feedback = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $data = (object) [
+        'to' => '@{ modalEmail | def (\'support@validtheme.com\') }',
+        'success' => '@{ mailSuccess | def (\'Thank you! Your message has been sent.\') }',
+        'error' => '@{ mailError | def (\'Please fill in all required fields!\') }'
+    ];
+    $feedback = Mail::send($data, $Automad);
+}
 ?>
+<@ snippets/header.php @>
 <@ set {
     bg: @{ imagesbackground | def('/packages/mypw/demo/assets/img/shape/1.jpg') }
 } @>
@@ -99,7 +107,7 @@
                             <h5 class="sub-title"> @{ contacttitresection2titre | def ('Keep in Touch') }</h5>
                             <h2 class="heading">@{ contacttitresection2titre2 | def ('Send us a Massage') }</h2>
                         </div>
-                        <form action="assets/mail/contact.php" method="POST" class="contact-form contact-form">
+                        <form action="" method="POST" class="contact-form contact-form">
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
@@ -111,10 +119,18 @@
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="form-group">
-                                        <input class="form-control" id="email" name="email" placeholder="Email*" type="email">
+                                        <input class="form-control" id="email" name="from" placeholder="Email*" type="email" required>
                                         <span class="alert-error"></span>
                                     </div>
                                 </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <input class="form-control" id="subject" name="subject" placeholder="Subject" type="text" required>
+                                        <span class="alert-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-lg-6">
                                     <div class="form-group">
                                         <input class="form-control" id="phone" name="phone" placeholder="Phone" type="text">
@@ -125,10 +141,11 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group comments">
-                                        <textarea class="form-control" id="comments" name="comments" placeholder="Your Message *"></textarea>
+                                        <textarea class="form-control" id="message" name="message" placeholder="Your Message *" required></textarea>
                                     </div>
                                 </div>
                             </div>
+                            <input type="text" name="human" value="" style="display:none !important;" autocomplete="off" tabindex="-1">
                             <div class="row">
                                 <div class="col-lg-12">
                                     <button type="submit" name="submit" id="submit">
@@ -138,7 +155,13 @@
                             </div>
                             <!-- Alert Message -->
                             <div class="col-lg-12 alert-notification">
-                                <div id="message" class="alert-msg"></div>
+                                <?php if ($feedback): ?>
+                                    <div id="message" class="alert-msg">
+                                        <?= htmlspecialchars($feedback, ENT_QUOTES) ?>
+                                    </div>
+                                <?php else: ?>
+                                    <div id="message" class="alert-msg"></div>
+                                <?php endif; ?>
                             </div>
                         </form>
                     </div>

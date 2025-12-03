@@ -14,12 +14,63 @@ if (is_readable($dataFile)) {
     }
 }
 
-$slugify = function ($value) {
-    $value = mb_strtolower(trim($value));
+$languages = [
+    'fr' => 'Français',
+    'en' => 'English'
+];
+$languageCodes = array_keys($languages);
+$defaultLanguage = $languageCodes[0] ?? 'fr';
+$lang = $_GET['lang'] ?? $defaultLanguage;
+if (!isset($languages[$lang])) {
+    $lang = $defaultLanguage;
+}
+$translate = function ($value) use ($lang, $languageCodes) {
+    if (is_array($value)) {
+        if (isset($value[$lang]) && $value[$lang] !== '') {
+            return $value[$lang];
+        }
+        foreach ($languageCodes as $code) {
+            if (!empty($value[$code])) {
+                return $value[$code];
+            }
+        }
+        return '';
+    }
+    return $value ?? '';
+};
+
+/**
+ * Normalize the input for slug generation: if an array is given, pick first non-empty value.
+ */
+$slugify = function ($value) use ($languageCodes) {
+    if (is_array($value)) {
+        foreach ($languageCodes as $code) {
+            if (isset($value[$code]) && strlen($value[$code])) {
+                $value = $value[$code];
+                break;
+            }
+        }
+        if (is_array($value)) {
+            $value = reset($value) ?: '';
+        }
+    }
+
+    $value = mb_strtolower(trim((string) $value));
     $value = preg_replace('/[^a-z0-9]+/u', '-', $value);
     $value = trim($value, '-');
 
     return $value ?: 'category';
+};
+
+$slugSource = function ($value) use ($slugify, $languageCodes) {
+    if (is_array($value)) {
+        foreach ($languageCodes as $code) {
+            if (!empty($value[$code])) {
+                return $slugify($value[$code]);
+            }
+        }
+    }
+    return $slugify($value ?? '');
 };
 ?>
 
@@ -45,16 +96,30 @@ $slugify = function ($value) {
     <div class="container">
         <div class="food-menu-area">
             <div class="row">
-                <div class="col-md-12 food-menu-content text-center">
+                    <div class="col-md-12 food-menu-content text-center">
+
+                    <?php if (count($languages) > 1): ?>
+                        <div class="language-switcher mb-3">
+                            <?php foreach ($languages as $code => $label): ?>
+                                <?php $activeClass = $code === $lang ? ' active' : ''; ?>
+                                <a href="?lang=<?= htmlspecialchars($code, ENT_QUOTES) ?>" class="btn btn-sm btn-outline-dark<?= $activeClass ?>">
+                                    <?= htmlspecialchars($label, ENT_QUOTES) ?>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
 
                     <!-- FILTERS -->
                     <?php if ($menuData): ?>
                     <div class="mix-item-menu">
                         <button class="active" data-filter="*">All</button>
                         <?php foreach ($menuData as $cat): ?>
-                            <?php $filterClass = 'cat-' . $slugify($cat['category'] ?? ''); ?>
+                            <?php
+                                $categoryLabel = $translate($cat['category'] ?? 'Category');
+                                $filterClass = 'cat-' . ($slugSource($cat['category'] ?? '') ?: 'category');
+                            ?>
                             <button data-filter=".<?= $filterClass ?>">
-                                <?= htmlspecialchars($cat['category'] ?? 'Category') ?>
+                                <?= htmlspecialchars($categoryLabel, ENT_QUOTES) ?>
                             </button>
                         <?php endforeach; ?>
                     </div>
@@ -75,24 +140,26 @@ $slugify = function ($value) {
                                             $itemImage = $item['image'] ?? $categoryImage;
                                             $price1 = $item['prices']['option1'] ?? '';
                                             $price2 = $item['prices']['option2'] ?? '';
-                                            $description = $item['description'] ?? '';
+                                            $title = $translate($item['title'] ?? '');
+                                            $description = $translate($item['description'] ?? '');
+                                            $extra = $translate($item['extra'] ?? '');
                                         ?>
                                         <div class="food-menu-style-one pf-item <?= $catClass ?>">
                                             <div class="item wow fadeInUp">
                                                 <?php if ($itemImage): ?>
                                                 <div class="thumb">
-                                                    <img src="<?= htmlspecialchars($itemImage) ?>" alt="<?= htmlspecialchars($item['title'] ?? '') ?>">
+                                                    <img src="<?= htmlspecialchars($itemImage) ?>" alt="<?= htmlspecialchars($title, ENT_QUOTES) ?>">
                                                 </div>
                                                 <?php endif; ?>
                                                 <div class="info">
-                                                    <h4><a href="#"><?= htmlspecialchars($item['title'] ?? '') ?></a></h4>
+                                                    <h4><a href="#"><?= htmlspecialchars($title, ENT_QUOTES) ?></a></h4>
                                                     <?php if ($description): ?>
-                                                        <p><?= htmlspecialchars($description) ?></p>
+                                                        <p><?= htmlspecialchars($description, ENT_QUOTES) ?></p>
                                                     <?php else: ?>
-                                                        <p><?= htmlspecialchars($item['title'] ?? '') ?></p>
+                                                        <p><?= htmlspecialchars($title, ENT_QUOTES) ?></p>
                                                     <?php endif; ?>
-                                                    <?php if (!empty($item['extra'])): ?>
-                                                        <div class="food-cats"><?= htmlspecialchars($item['extra']) ?></div>
+                                                    <?php if ($extra !== ''): ?>
+                                                        <div class="food-cats"><?= htmlspecialchars($extra, ENT_QUOTES) ?></div>
                                                     <?php endif; ?>
                                                     <div class="item-price">
                                                         <div class="left">

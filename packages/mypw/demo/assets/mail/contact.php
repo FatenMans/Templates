@@ -1,5 +1,5 @@
 <?php
-
+return;
 if (!$_POST) exit;
 
 // Email address verification, do not edit.

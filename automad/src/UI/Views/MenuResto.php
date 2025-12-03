@@ -18,6 +18,18 @@ class MenuResto extends AbstractView {
 		$saveUrl = '?controller=MenuResto::save';
 
 		$selectImageUrl = AM_BASE_INDEX . '/home';
+		$languages = [
+			'fr' => 'Français',
+			'en' => 'English'
+		];
+		$languageCodes = array_keys($languages);
+		$languageCodesJson = json_encode($languageCodes);
+		$languageDefault = $languageCodes[0] ?? 'fr';
+		$languageButtons = '';
+		foreach ($languages as $code => $label) {
+			$activeClass = $code === $languageDefault ? ' active' : '';
+			$languageButtons .= '<button type="button" class="btn btn-outline-secondary' . $activeClass . '" data-lang="' . $code . '">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</button>';
+		}
 
 		return <<<HTML
 
@@ -53,6 +65,13 @@ class MenuResto extends AbstractView {
 				</div>
 
 				<form id="am-menu-resto-form" class="card-body">
+
+				<div class="mb-3">
+					<label class="form-label">Langue</label>
+					<div id="am-menu-resto-lang-switch" class="btn-group w-100" role="group" aria-label="Choisir une langue">
+						{$languageButtons}
+					</div>
+				</div>
 
 				<div class="mb-3">
 					<label class="form-label">Category name</label>
@@ -218,6 +237,114 @@ class MenuResto extends AbstractView {
 					var data = [];
 					var currentIndex = null;
 
+					var languages = {$languageCodesJson};
+					var DEFAULT_LANGUAGE = languages.length ? languages[0] : 'fr';
+					var textFields = ['title', 'description', 'extra'];
+					var currentLang = DEFAULT_LANGUAGE;
+					var categoryInput = form.querySelector('[data-field="category"]');
+					var categoryTranslations = createLangObject('');
+
+					var langSwitcher = document.getElementById('am-menu-resto-lang-switch');
+					var languageButtons = langSwitcher ? Array.prototype.slice.call(langSwitcher.querySelectorAll('[data-lang]')) : [];
+
+					languageButtons.forEach(function(button) {
+						button.addEventListener('click', function() {
+							setLanguage(button.dataset.lang);
+						});
+					});
+
+					function createLangObject(value) {
+						var translations = {};
+						languages.forEach(function(lang) {
+							translations[lang] = '';
+						});
+						if (typeof value === 'object' && value !== null) {
+							languages.forEach(function(lang) {
+								translations[lang] = value[lang] || '';
+							});
+						} else {
+							languages.forEach(function(lang) {
+								translations[lang] = value || '';
+							});
+						}
+						return translations;
+					}
+
+					function setLanguage(lang) {
+						if (!lang || lang === currentLang || languages.indexOf(lang) === -1) {
+							return;
+						}
+						storeCategoryLang(currentLang);
+						storeAllCardsLang(currentLang);
+						currentLang = lang;
+						updateLanguageButtons();
+						fillCategoryLang();
+						fillAllCardsLang();
+					}
+
+					function updateLanguageButtons() {
+						languageButtons.forEach(function(button) {
+							button.classList.toggle('active', button.dataset.lang === currentLang);
+						});
+					}
+
+					function storeCategoryLang(lang) {
+						if (!categoryInput) {
+							return;
+						}
+						categoryTranslations[lang] = categoryInput.value.trim();
+					}
+
+					function fillCategoryLang() {
+						if (!categoryInput) {
+							return;
+						}
+						categoryInput.value = categoryTranslations[currentLang] || '';
+					}
+
+					function storeCardLang(card, lang) {
+						if (!card || !card.__langData) {
+							return;
+						}
+						var langData = card.__langData;
+						textFields.forEach(function(field) {
+							var input = card.querySelector('[data-item-field="' + field + '"]');
+							if (!input) {
+								return;
+							}
+							langData[field][lang] = input.value.trim();
+						});
+					}
+
+					function fillCardLang(card) {
+						if (!card || !card.__langData) {
+							return;
+						}
+						var langData = card.__langData;
+						textFields.forEach(function(field) {
+							var input = card.querySelector('[data-item-field="' + field + '"]');
+							if (!input) {
+								return;
+							}
+							input.value = langData[field][currentLang] || '';
+						});
+					}
+
+					function storeAllCardsLang(lang) {
+						itemsContainer.querySelectorAll('[data-item-card]').forEach(function(card) {
+							storeCardLang(card, lang);
+						});
+					}
+
+					function fillAllCardsLang() {
+						itemsContainer.querySelectorAll('[data-item-card]').forEach(function(card) {
+							fillCardLang(card);
+						});
+					}
+
+					updateLanguageButtons();
+					fillCategoryLang();
+
 					function getSelectImage() {
 						if (window.Automad && window.Automad.SelectImage && typeof window.Automad.SelectImage.preview === 'function') {
 							return window.Automad.SelectImage;
@@ -231,70 +358,6 @@ class MenuResto extends AbstractView {
 						var SelectImage = getSelectImage();
 						if (SelectImage) SelectImage.preview(field);
 					}
-
-					function fetchMenu() {
-						fetch(loadUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
-							.then(function(res) { return res.json(); })
-							.then(function(payload) {
-								var buffer = payload.buffer;
-								if (typeof buffer === 'string') {
-									try { buffer = JSON.parse(buffer); } catch (e) { buffer = []; }
-								}
-								if (Array.isArray(buffer)) {
-									data = buffer;
-								} else if (Array.isArray(buffer.menu)) {
-									data = buffer.menu;
-								} else {
-									data = [];
-								}
-								renderList();
-							});
-					}
-
-				    function renderList() {
-						list.innerHTML = "";
-
-						if (!data.length) {
-							list.innerHTML = '<div class="p-3 text-muted">Empty</div>';
-							return;
-						}
-
-						data.forEach((cat, index) => {
-							var active = (index === currentIndex) ? " active" : "";
-
-							var item =
-								'<div class="list-group-item">' +
-									'<div class="row align-items-center">' +
-
-										// Titre catégorie
-										'<div class="col-8" data-index="' + index + '">' +
-											'<strong>' + (cat.category || "Category") + '</strong>' +
-										'</div>' +
-
-										// Boutons
-										'<div class="col-4 text-end">' +
-											'<div class="btn-group btn-group-sm">' +
-
-												'<button type="button" class="btn btn-outline-dark" data-edit="' + index + '">' +
-													'<i class="am-u-icon-edit"></i>' +
-												'</button>' +
-
-												'<button type="button" class="btn btn-outline-danger" data-delete="' + index + '">' +
-													'<i class="am-u-icon-trash-o"></i>' +
-												'</button>' +
-
-											'</div>' +
-										'</div>' +
-
-									'</div>' +
-								'</div>';
-
-
-							list.insertAdjacentHTML("beforeend", item);
-						});
-					}
-
-
 
 					var bindUploadButton = function(button) {
 						if (!button || button.dataset.uploadBound === '1') {
@@ -345,14 +408,22 @@ class MenuResto extends AbstractView {
 						if (!template) return;
 
 						var clone = document.importNode(template.content, true);
+						var card = clone.querySelector('[data-item-card]');
+						if (!card) return;
 
-						clone.querySelector('[data-item-field="title"]').value = item.title || '';
-						clone.querySelector('[data-item-field="description"]').value = item.description || '';
-						clone.querySelector('[data-item-field="extra"]').value = item.extra || '';
-						clone.querySelector('[data-item-field="price1"]').value = item.prices ? (item.prices.option1 || '') : '';
-						clone.querySelector('[data-item-field="price2"]').value = item.prices ? (item.prices.option2 || '') : '';
+						var langData = {
+							title: createLangObject(item.title || ''),
+							description: createLangObject(item.description || ''),
+							extra: createLangObject(item.extra || '')
+						};
+						card.__langData = langData;
 
-						var imageInput = clone.querySelector('[data-item-field="image"]');
+						var price1Input = card.querySelector('[data-item-field="price1"]');
+						var price2Input = card.querySelector('[data-item-field="price2"]');
+						var imageInput = card.querySelector('[data-item-field="image"]');
+
+						if (price1Input) price1Input.value = (item.prices && item.prices.option1) || '';
+						if (price2Input) price2Input.value = (item.prices && item.prices.option2) || '';
 						previewImageField(imageInput, item.image || '');
 
 						clone.querySelector('[data-remove-item]').addEventListener('click', function(event) {
@@ -365,6 +436,7 @@ class MenuResto extends AbstractView {
 							bindUploadButton(button);
 						});
 
+						fillCardLang(card);
 						itemsContainer.appendChild(clone);
 					}
 
@@ -372,13 +444,83 @@ class MenuResto extends AbstractView {
 						form.reset();
 						itemsContainer.innerHTML = '';
 						currentIndex = null;
+						categoryTranslations = createLangObject('');
+						currentLang = DEFAULT_LANGUAGE;
+						updateLanguageButtons();
+						fillCategoryLang();
 						renderList();
+					}
+
+					function getTranslation(value) {
+						if (typeof value === 'object' && value !== null) {
+							for (var i = 0; i < languages.length; i++) {
+								var lang = languages[i];
+								if (value[lang]) {
+									return value[lang];
+								}
+							}
+						}
+						return value || '';
+					}
+
+					function fetchMenu() {
+						fetch(loadUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
+							.then(function(res) { return res.json(); })
+							.then(function(payload) {
+								var buffer = payload.buffer;
+								if (typeof buffer === 'string') {
+									try { buffer = JSON.parse(buffer); } catch (e) { buffer = []; }
+								}
+								if (Array.isArray(buffer)) {
+									data = buffer;
+								} else if (Array.isArray(buffer.menu)) {
+									data = buffer.menu;
+								} else {
+									data = [];
+								}
+								renderList();
+							});
+					}
+
+					function renderList() {
+						list.innerHTML = "";
+
+						if (!data.length) {
+							list.innerHTML = '<div class="p-3 text-muted">Empty</div>';
+							return;
+						}
+
+						data.forEach(function(cat, index) {
+							var item =
+								'<div class="list-group-item">' +
+									'<div class="row align-items-center">' +
+										'<div class="col-8" data-index="' + index + '">' +
+											'<strong>' + getTranslation(cat.category) + '</strong>' +
+										'</div>' +
+										'<div class="col-4 text-end">' +
+											'<div class="btn-group btn-group-sm">' +
+												'<button type="button" class="btn btn-outline-dark" data-edit="' + index + '">' +
+													'<i class="am-u-icon-edit"></i>' +
+												'</button>' +
+												'<button type="button" class="btn btn-outline-danger" data-delete="' + index + '">' +
+													'<i class="am-u-icon-trash-o"></i>' +
+												'</button>' +
+											'</div>' +
+										'</div>' +
+									'</div>' +
+								'</div>';
+
+							list.insertAdjacentHTML("beforeend", item);
+						});
 					}
 
 					function editCategory(idx) {
 						currentIndex = idx;
 						var cat = data[idx] || {};
-						form.querySelector('[data-field="category"]').value = cat.category || '';
+						categoryTranslations = createLangObject(cat.category || '');
+						currentLang = DEFAULT_LANGUAGE;
+						updateLanguageButtons();
+						fillCategoryLang();
 						previewImageField(form.querySelector('[data-field="image"]'), cat.image || '');
 						itemsContainer.innerHTML = '';
 						(cat.items || []).forEach(function(item) {
@@ -388,29 +530,43 @@ class MenuResto extends AbstractView {
 					}
 
 					function save() {
-						// On reconstruit l'objet complet data à partir du formulaire courant
-						var category = form.querySelector('[data-field="category"]').value.trim();
+						storeCategoryLang(currentLang);
+						storeAllCardsLang(currentLang);
+
 						var image = form.querySelector('[data-field="image"]').value.trim();
-						var items = [];
+						var payload = {
+							category: Object.assign({}, categoryTranslations),
+							image: image,
+							items: []
+						};
 
 						itemsContainer.querySelectorAll('[data-item-card]').forEach(function(card) {
+							var langData = card.__langData || {
+								title: createLangObject(''),
+								description: createLangObject(''),
+								extra: createLangObject('')
+							};
 							var entry = {
-								title: card.querySelector('[data-item-field="title"]').value.trim(),
-								description: card.querySelector('[data-item-field="description"]').value.trim(),
-								extra: card.querySelector('[data-item-field="extra"]').value.trim(),
+								title: Object.assign({}, langData.title),
+								description: Object.assign({}, langData.description),
+								extra: Object.assign({}, langData.extra),
 								prices: {
-									option1: card.querySelector('[data-item-field="price1"]').value.trim(),
-									option2: card.querySelector('[data-item-field="price2"]').value.trim()
+									option1: '',
+									option2: ''
 								}
 							};
+							var price1Input = card.querySelector('[data-item-field="price1"]');
+							var price2Input = card.querySelector('[data-item-field="price2"]');
+							if (price1Input) entry.prices.option1 = price1Input.value.trim();
+							if (price2Input) entry.prices.option2 = price2Input.value.trim();
+
 							var imageInput = card.querySelector('[data-item-field="image"]');
 							if (imageInput && imageInput.value.trim().length) {
 								entry.image = imageInput.value.trim();
 							}
-							items.push(entry);
-						});
 
-						var payload = { category: category, image: image, items: items };
+							payload.items.push(entry);
+						});
 
 						if (currentIndex === null) {
 							data.push(payload);
@@ -439,7 +595,7 @@ class MenuResto extends AbstractView {
 							editCategory(idx);
 						}
 						if (del) {
-						if (confirm('{$fn($confirmDelete)}')) {
+							if (confirm('{$fn($confirmDelete)}')) {
 								var idx = parseInt(del.getAttribute('data-delete'), 10);
 								data.splice(idx, 1);
 								fetch(saveUrl, {
@@ -549,6 +705,7 @@ class MenuResto extends AbstractView {
 					fetchMenu();
 				})();
 			</script>
+
 
 HTML;
 	}
