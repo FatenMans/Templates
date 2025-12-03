@@ -1,0 +1,18 @@
+{
+    "site": {
+        "home": "Home",
+        "menu": "Menu",
+        "contact": "Contact"
+    },
+    "menu": {
+        "title": "Our Menu",
+        "filters": {
+            "all": "All"
+        },
+        "priceLabel": "Price",
+        "orderButton": "Order Now"
+    },
+    "buttons": {
+        "reset": "Reset"
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "site": {
+        "home": "الرئيسية",
+        "menu": "القائمة",
+        "contact": "اتصل بنا"
+    },
+    "menu": {
+        "title": "قائمة الأطباق",
+        "filters": {
+            "all": "الكل"
+        },
+        "priceLabel": "السعر",
+        "orderButton": "اطلب الآن"
+    },
+    "buttons": {
+        "reset": "إعادة تعيين"
+    }
+}

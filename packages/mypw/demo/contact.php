@@ -3,13 +3,45 @@
 use Automad\System\Mail;
 
 $feedback = '';
+$response = [
+    'success' => false,
+    'message' => ''
+];
+$isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
+$configPath = AM_BASE_DIR . '/config/config.php';
+$config = [];
+
+if (is_readable($configPath)) {
+    $config = json_decode(include($configPath), true) ?? [];
+}
+
+// The handler below works for both classic POSTs and AJAX calls:
+//  * `Mail::send()` reads your transport settings from config/config.php
+//    (MAIL_METHOD, MAIL_FROM_ADDRESS/NAME, MAIL_SMTP_HOST/PORT/USERNAME/PASSWORD/SECURE).
+//    You can change those values to `smtp` and fill in the SMTP credentials there.
+//  * If you ever want a more dynamic source than config.php, load a JSON/config block
+//    before calling `Mail::send()` and override the same keys (`method`, `smtp.host`, …)
+//    on the fly so that this endpoint always uses the latest configuration.
+//  * When an AJAX request hits this endpoint (fetch sets X-Requested-With), we return
+//    JSON (`success`/`message`). The inline JS consumes that response and displays feedback.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $replyAddress = $config['MAIL_FROM_ADDRESS'] ?? 'support@validtheme.com';
     $data = (object) [
-        'to' => '@{ modalEmail | def (\'support@validtheme.com\') }',
-        'success' => '@{ mailSuccess | def (\'Thank you! Your message has been sent.\') }',
-        'error' => '@{ mailError | def (\'Please fill in all required fields!\') }'
+        'to' => $replyAddress,
+        'from' => $replyAddress,
+        'success' => ' Thank you! Your message has been sent. ',
+        'error' => ' Please fill in all required fields! '
     ];
+
     $feedback = Mail::send($data, $Automad);
+    $response['message'] = $feedback ?: $data->error;
+    $response['success'] = $feedback === $data->success;
+
+    if ($isAjax) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($response);
+        exit;
+    }
 }
 ?>
 <@ snippets/header.php @>
@@ -171,6 +203,80 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
     <!-- End Contact -->
+<script>
+    (function () {
+        var form = document.querySelector('.contact-form');
+        var statusEl = document.querySelector('.alert-msg');
+        var submitBtn = document.getElementById('submit');
+        var defaultBtnContent = submitBtn ? submitBtn.innerHTML : '';
+
+        if (!form || !statusEl) {
+            return;
+        }
+
+        var clearStatus = function () {
+            statusEl.textContent = '';
+            statusEl.classList.remove('success', 'error');
+        };
+
+        var setStatus = function (message, success) {
+            statusEl.textContent = message;
+            statusEl.classList.toggle('success', !!success);
+            statusEl.classList.toggle('error', !success);
+        };
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            var formData = new FormData(form);
+            formData.set('ajax', '1');
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Sending...';
+            }
+
+            clearStatus();
+
+            fetch(form.getAttribute('action') || window.location.href, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                setStatus(data.message || 'No response.', !!data.success);
+            })
+            .catch(function () {
+                setStatus('Unable to send message right now. Please try again later.', false);
+            })
+            .finally(function () {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = defaultBtnContent;
+                }
+            });
+        });
+    })();
+</script>
+
+<style>
+    .alert-msg.success {
+        color: #008000;
+    }
+
+    .alert-msg.error {
+        color: #c00;
+    }
+</style>
+
  
 
 <?php

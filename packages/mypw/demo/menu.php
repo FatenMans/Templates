@@ -2,6 +2,8 @@
 <@ snippets/header.php @>
 
 <?php
+require_once AM_BASE_DIR . AM_DIR_SHARED . '/lang.php';
+
 $menuData = [];
 $dataFile = AM_BASE_DIR . AM_DIR_SHARED . '/dataMenu.json';
 
@@ -14,35 +16,9 @@ if (is_readable($dataFile)) {
     }
 }
 
-$languageConfigFile = AM_BASE_DIR . AM_DIR_SHARED . '/menuLanguages.json';
-$languageDefinitions = [
-    ['code' => 'fr', 'label' => 'Fran' . chr(231) . 'ais'],
-    ['code' => 'en', 'label' => 'English']
-];
-
-if (is_readable($languageConfigFile)) {
-    $languageJson = @file_get_contents($languageConfigFile);
-    $decodedLanguages = json_decode($languageJson, true);
-
-    if (is_array($decodedLanguages)) {
-        $filteredLanguages = [];
-
-        foreach ($decodedLanguages as $entry) {
-            if (isset($entry['code']) && isset($entry['label'])) {
-                $filteredLanguages[] = [
-                    'code' => $entry['code'],
-                    'label' => $entry['label']
-                ];
-            }
-        }
-
-        if ($filteredLanguages) {
-            $languageDefinitions = $filteredLanguages;
-        }
-    }
-}
-
+$languageDefinitions = am_get_language_definitions();
 $languages = [];
+
 foreach ($languageDefinitions as $definition) {
     $code = trim((string) ($definition['code'] ?? ''));
     $label = $definition['label'] ?? $code;
@@ -55,18 +31,21 @@ foreach ($languageDefinitions as $definition) {
 }
 
 if (!$languages) {
-    $languages = [
-        'fr' => 'Fran' . chr(231) . 'ais',
-        'en' => 'English'
-    ];
+    $languages = ['fr' => 'Français', 'en' => 'English'];
 }
 
 $languageCodes = array_keys($languages);
-$defaultLanguage = $languageCodes[0] ?? 'fr';
-$lang = $_GET['lang'] ?? $defaultLanguage;
+$defaultLanguage = $languageDefinitions[0]['code'] ?? 'fr';
+$lang = am_get_current_language($_GET['lang'] ?? null);
 if (!isset($languages[$lang])) {
     $lang = $defaultLanguage;
 }
+
+$currentLanguageStrings = am_load_language_strings($lang);
+$defaultLanguageStrings = am_load_language_strings($defaultLanguage);
+
+$translateString = fn(string $key): string => am_translate($key, $currentLanguageStrings, $defaultLanguageStrings);
+
 $translate = function ($value) use ($lang, $languageCodes) {
     if (is_array($value)) {
         if (isset($value[$lang]) && $value[$lang] !== '') {
@@ -81,9 +60,7 @@ $translate = function ($value) use ($lang, $languageCodes) {
     }
     return $value ?? '';
 };
-/**
- * Normalize the input for slug generation: if an array is given, pick first non-empty value.
- */
+
 $slugify = function ($value) use ($languageCodes) {
     if (is_array($value)) {
         foreach ($languageCodes as $code) {
@@ -125,8 +102,8 @@ $slugSource = function ($value) use ($slugify, $languageCodes) {
             <div class="col-lg-12 col-md-12">
                 <h1>@{ modalmenu | def ('Menu') }</h1>
                 <ul class="breadcrumb">
-                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
-                    <li>Menu</li>
+                    <li><a href="/"><i class="fas fa-home"></i> <?= htmlspecialchars($translateString('site.home'), ENT_QUOTES) ?></a></li>
+                    <li><?= htmlspecialchars($translateString('site.menu'), ENT_QUOTES) ?></li>
                 </ul>
             </div>
         </div>
@@ -154,7 +131,7 @@ $slugSource = function ($value) use ($slugify, $languageCodes) {
                     <!-- FILTERS -->
                     <?php if ($menuData): ?>
                     <div class="mix-item-menu">
-                        <button class="active" data-filter="*">All</button>
+                        <button class="active" data-filter="*"><?= htmlspecialchars($translateString('menu.filters.all'), ENT_QUOTES) ?></button>
                         <?php foreach ($menuData as $cat): ?>
                             <?php
                                 $categoryLabel = $translate($cat['category'] ?? 'Category');
@@ -205,7 +182,7 @@ $slugSource = function ($value) use ($slugify, $languageCodes) {
                                                     <?php endif; ?>
                                                     <div class="item-price">
                                                         <div class="left">
-                                                            <span>Price</span>
+                                                            <span><?= htmlspecialchars($translateString('menu.priceLabel'), ENT_QUOTES) ?></span>
                                                             <h5>
                                                                 <?= htmlspecialchars($price1) ?>
                                                                 <?php if ($price2): ?>
@@ -218,7 +195,7 @@ $slugSource = function ($value) use ($slugify, $languageCodes) {
                                                         </div>
                                                     </div>
                                                     <div class="button">
-                                                        <a href="#">Order Now</a>
+                                                        <a href="#"><?= htmlspecialchars($translateString('menu.orderButton'), ENT_QUOTES) ?></a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -240,4 +217,3 @@ $slugSource = function ($value) use ($slugify, $languageCodes) {
  
 
 <@ snippets/footer.php @>
-
