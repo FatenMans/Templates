@@ -14,10 +14,53 @@ if (is_readable($dataFile)) {
     }
 }
 
-$languages = [
-    'fr' => 'Français',
-    'en' => 'English'
+$languageConfigFile = AM_BASE_DIR . AM_DIR_SHARED . '/menuLanguages.json';
+$languageDefinitions = [
+    ['code' => 'fr', 'label' => 'Fran' . chr(231) . 'ais'],
+    ['code' => 'en', 'label' => 'English']
 ];
+
+if (is_readable($languageConfigFile)) {
+    $languageJson = @file_get_contents($languageConfigFile);
+    $decodedLanguages = json_decode($languageJson, true);
+
+    if (is_array($decodedLanguages)) {
+        $filteredLanguages = [];
+
+        foreach ($decodedLanguages as $entry) {
+            if (isset($entry['code']) && isset($entry['label'])) {
+                $filteredLanguages[] = [
+                    'code' => $entry['code'],
+                    'label' => $entry['label']
+                ];
+            }
+        }
+
+        if ($filteredLanguages) {
+            $languageDefinitions = $filteredLanguages;
+        }
+    }
+}
+
+$languages = [];
+foreach ($languageDefinitions as $definition) {
+    $code = trim((string) ($definition['code'] ?? ''));
+    $label = $definition['label'] ?? $code;
+
+    if ($code === '') {
+        continue;
+    }
+
+    $languages[$code] = $label;
+}
+
+if (!$languages) {
+    $languages = [
+        'fr' => 'Fran' . chr(231) . 'ais',
+        'en' => 'English'
+    ];
+}
+
 $languageCodes = array_keys($languages);
 $defaultLanguage = $languageCodes[0] ?? 'fr';
 $lang = $_GET['lang'] ?? $defaultLanguage;
@@ -38,7 +81,6 @@ $translate = function ($value) use ($lang, $languageCodes) {
     }
     return $value ?? '';
 };
-
 /**
  * Normalize the input for slug generation: if an array is given, pick first non-empty value.
  */
@@ -198,3 +240,4 @@ $slugSource = function ($value) use ($slugify, $languageCodes) {
  
 
 <@ snippets/footer.php @>
+

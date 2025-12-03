@@ -18,20 +18,55 @@ class MenuResto extends AbstractView {
 		$saveUrl = '?controller=MenuResto::save';
 
 		$selectImageUrl = AM_BASE_INDEX . '/home';
-		$languages = [
-			'fr' => 'Français',
-			'en' => 'English'
+		$languageConfigFile = AM_BASE_DIR . '/shared/menuLanguages.json';
+		$languageDefinitions = [
+			[
+				'code' => 'fr',
+				'label' => 'Français'
+			],
+			[
+				'code' => 'en',
+				'label' => 'English'
+			]
 		];
-		$languageCodes = array_keys($languages);
-		$languageCodesJson = json_encode($languageCodes);
-		$languageDefault = $languageCodes[0] ?? 'fr';
-		$languageButtons = '';
-		foreach ($languages as $code => $label) {
-			$activeClass = $code === $languageDefault ? ' active' : '';
-			$languageButtons .= '<button type="button" class="btn btn-outline-secondary' . $activeClass . '" data-lang="' . $code . '">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</button>';
+
+		if (is_readable($languageConfigFile)) {
+			$content = file_get_contents($languageConfigFile);
+			$decoded = json_decode($content, true);
+
+			if (is_array($decoded)) {
+				$filtered = [];
+
+				foreach ($decoded as $entry) {
+					if (isset($entry['code']) && isset($entry['label'])) {
+						$filtered[] = [
+							'code' => $entry['code'],
+							'label' => $entry['label']
+						];
+					}
+				}
+
+				if ($filtered) {
+					$languageDefinitions = $filtered;
+				}
+			}
 		}
 
-		return <<<HTML
+		$languageCodes = array_map(function ($language) {
+			return $language['code'];
+		}, $languageDefinitions);
+		$languageCodesJson = json_encode($languageCodes);
+		$languageConfigsJson = json_encode($languageDefinitions, JSON_UNESCAPED_UNICODE);
+		$languageDefault = $languageCodes[0] ?? 'fr';
+		$languageButtons = '';
+
+		foreach ($languageDefinitions as $language) {
+			$code = htmlspecialchars($language['code'], ENT_QUOTES, 'UTF-8');
+			$label = htmlspecialchars($language['label'], ENT_QUOTES, 'UTF-8');
+			$activeClass = ($language['code'] === $languageDefault) ? ' active' : '';
+			$languageButtons .= '<button type="button" class="btn btn-outline-secondary' . $activeClass . '" data-lang="' . $code . '">' . $label . '</button>';
+		}
+				return <<<HTML
 
 <!-- TITLE & SUBTITLE -->
 <div class="container my-4">
@@ -237,7 +272,10 @@ class MenuResto extends AbstractView {
 					var data = [];
 					var currentIndex = null;
 
-					var languages = {$languageCodesJson};
+					var languageConfigs = {$languageConfigsJson};
+					var languages = languageConfigs.map(function(lang) {
+						return lang.code;
+					});
 					var DEFAULT_LANGUAGE = languages.length ? languages[0] : 'fr';
 					var textFields = ['title', 'description', 'extra'];
 					var currentLang = DEFAULT_LANGUAGE;

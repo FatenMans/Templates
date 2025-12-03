@@ -1,1064 +1,415 @@
 [
+
     {
-        "category": {
-            "fr": "Hors d'Oeuvre",
-            "en": "Hors d'Oeuvre"
+      "category": { "fr": "Hors d'Oeuvre", "en": "Starters", "ar": "المقبلات" },
+      "items": [
+        {
+          "title": { "fr": "Salade Tunisienne au Thon", "en": "Tunisian Tuna Salad", "ar": "سلطة تونسية بالتن" },
+          "description": { "fr": "Salade tunisienne traditionnelle préparée avec du thon.", "en": "Traditional Tunisian salad made with tuna.", "ar": "سلطة تونسية تقليدية محضّرة بالتن." },
+          "extra": { "fr": "Servi avec sauce", "en": "Served with dressing", "ar": "تُقدّم مع صلصة" },
+          "prices": { "option1": "5000" }
         },
-        "image": "",
-        "items": [
-            {
-                "title": {
-                    "fr": "Salade Tunisienne au Thon",
-                    "en": "Salade Tunisienne au Thon"
-                },
-                "description": {
-                    "fr": "Salade Tunisienne au Thon",
-                    "en": "Salade Tunisienne au Thon"
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "5000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Salade Grillée au Thon",
-                    "en": "Salade Grillée au Thon"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "5000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Salade Variée au Thon",
-                    "en": "Salade Variée au Thon"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "4000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Omelette au Thon",
-                    "en": "Omelette au Thon"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "4000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Omelette au Thon & Fromage",
-                    "en": "Omelette au Thon & Fromage"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "5000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Omelette Fromage & Crevettes",
-                    "en": "Omelette Fromage & Crevettes"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "5000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Brick au Thon",
-                    "en": "Brick au Thon"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "3000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Brick aux Crevettes",
-                    "en": "Brick aux Crevettes"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "4000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Soupe de Poisson",
-                    "en": "Soupe de Poisson"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "3000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Plat de Frites",
-                    "en": "Plat de Frites"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "4000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Œuf à la Sauce",
-                    "en": "Œuf à la Sauce"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "2000",
-                    "option2": ""
-                }
-            },
-            {
-                "title": {
-                    "fr": "Soupe de Lentilles",
-                    "en": "Soupe de Lentilles"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "4000",
-                    "option2": ""
-                }
-            }
-        ]
+        {
+          "title": { "fr": "Salade Grillée au Thon", "en": "Grilled Salad with Tuna", "ar": "سلطة مشوية بالتن" },
+          "description": { "fr": "Salade de légumes grillés avec thon.", "en": "Grilled vegetable salad with tuna.", "ar": "سلطة خضار مشوية مع التن." },
+          "extra": { "fr": "Servi avec pain", "en": "Served with bread", "ar": "تُقدّم مع خبز" },
+          "prices": { "option1": "5000" }
+        },
+        {
+          "title": { "fr": "Salade Variée au Thon", "en": "Mixed Salad with Tuna", "ar": "سلطة متنوعة بالتن" },
+          "description": { "fr": "Salade variée garnie de thon.", "en": "Mixed salad topped with tuna.", "ar": "سلطة متنوعة مزينة بالتن." },
+          "extra": { "fr": "Assaisonnement maison", "en": "House dressing", "ar": "صلصة منزلية" },
+          "prices": { "option1": "4000" }
+        },
+        {
+          "title": { "fr": "Omelette au Thon", "en": "Tuna Omelette", "ar": "أملات بالتن" },
+          "description": { "fr": "Omelette garnie de thon.", "en": "Omelette filled with tuna.", "ar": "أملات تحتوي على التن." },
+          "extra": { "fr": "Servie chaude", "en": "Served hot", "ar": "تُقدّم ساخنة" },
+          "prices": { "option1": "4000" }
+        },
+        {
+          "title": { "fr": "Omelette au Thon & Fromage", "en": "Tuna & Cheese Omelette", "ar": "أملات بالتن والجبن" },
+          "description": { "fr": "Omelette au thon et fromage fondant.", "en": "Omelette with tuna and melted cheese.", "ar": "أملات بالتن والجبن الذائب." },
+          "extra": { "fr": "Fromage supplémentaire disponible", "en": "Extra cheese available", "ar": "جبن إضافي متوفر" },
+          "prices": { "option1": "5000" }
+        },
+        {
+          "title": { "fr": "Omelette Fromage & Crevettes", "en": "Cheese & Shrimp Omelette", "ar": "أملات جبن وكروفات" },
+          "description": { "fr": "Omelette au fromage et crevettes.", "en": "Omelette with cheese and shrimp.", "ar": "أملات بالجبن والكروفات." },
+          "extra": { "fr": "Crevettes fraîches", "en": "Fresh shrimp", "ar": "كروفات طازجة" },
+          "prices": { "option1": "5000" }
+        },
+        {
+          "title": { "fr": "Brick au Thon", "en": "Tuna Brik", "ar": "بريك بالتن" },
+          "description": { "fr": "Feuilleté croustillant farci au thon.", "en": "Crispy pastry filled with tuna.", "ar": "بريك محشو بالتن." },
+          "extra": { "fr": "Servi avec citron", "en": "Served with lemon", "ar": "يُقدّم مع الليمون" },
+          "prices": { "option1": "3000" }
+        },
+        {
+          "title": { "fr": "Brick aux Crevettes", "en": "Shrimp Brik", "ar": "بريك بالكروفات" },
+          "description": { "fr": "Feuilleté croustillant farci aux crevettes.", "en": "Crispy pastry filled with shrimp.", "ar": "بريك محشو بالكروفات." },
+          "extra": { "fr": "Servi avec sauce piquante", "en": "Served with spicy sauce", "ar": "يُقدّم مع صلصة حارة" },
+          "prices": { "option1": "4000" }
+        },
+        {
+          "title": { "fr": "Soupe de Poisson", "en": "Fish Soup", "ar": "شوربة سمك" },
+          "description": { "fr": "Soupe traditionnelle de poisson.", "en": "Traditional fish soup.", "ar": "شوربة سمك تقليدية." },
+          "extra": { "fr": "Servie chaude", "en": "Served hot", "ar": "تُقدّم ساخنة" },
+          "prices": { "option1": "3000" }
+        },
+        {
+          "title": { "fr": "Plat de Frites", "en": "Plate of Fries", "ar": "طبق بطاطا مقلية" },
+          "description": { "fr": "Frites croustillantes maison.", "en": "Homemade crispy fries.", "ar": "بطاطا مقلية مقرمشة منزلية." },
+          "extra": { "fr": "Servi avec ketchup", "en": "Served with ketchup", "ar": "يُقدّم مع كيتشوب" },
+          "prices": { "option1": "4000" }
+        },
+        {
+          "title": { "fr": "Œuf à la Sauce", "en": "Egg with Sauce", "ar": "بيضة مع صلصة" },
+          "description": { "fr": "Œuf servi avec sauce maison.", "en": "Egg served with house sauce.", "ar": "بيضة تُقدّم مع صلصة منزلية." },
+          "extra": { "fr": "Sauce maison", "en": "House sauce", "ar": "صلصة منزلية" },
+          "prices": { "option1": "2000" }
+        },
+        {
+          "title": { "fr": "Soupe de Lentilles", "en": "Lentil Soup", "ar": "شوربة عدس" },
+          "description": { "fr": "Soupe de lentilles traditionnelle.", "en": "Traditional lentil soup.", "ar": "شوربة عدس تقليدية." },
+          "extra": { "fr": "Riche en protéines", "en": "Rich in protein", "ar": "غنية بالبروتين" },
+          "prices": { "option1": "4000" }
+        }
+      ]
     },
+
     {
-        "category": {
-            "fr": "Plats du Jour",
-            "en": "Plats du Jour"
+      "category": { "fr": "Plats du Jour", "en": "Daily Specials", "ar": "أطباق اليوم" },
+      "items": [
+        {
+          "title": { "fr": "Spaghetti aux Fruits de Mer", "en": "Seafood Spaghetti", "ar": "سباغيتي بفواكه البحر" },
+          "description": { "fr": "Pâtes servies avec un mélange de fruits de mer frais.", "en": "Pasta served with mixed fresh seafood.", "ar": "مكرونة تقدم مع مزيج من فواكه البحر الطازجة." },
+          "extra": { "fr": "Servi chaud", "en": "Served hot", "ar": "تُقدّم ساخنة" },
+          "prices": { "option1": "20500" }
         },
-        "image": "",
-        "items": [
-            {
-                "title": {
-                    "fr": "Spaghetti aux Fruits de Mer",
-                    "en": "Spaghetti aux Fruits de Mer"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "20500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Tagine Malsouka",
-                    "en": "Tagine Malsouka"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "8500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Couscous au Poulet",
-                    "en": "Couscous au Poulet"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "14000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Couscous au Merguez",
-                    "en": "Couscous au Merguez"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "15000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Couscous au Poisson",
-                    "en": "Couscous au Poisson"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "14000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Couscous à la Viande de Veau",
-                    "en": "Couscous à la Viande de Veau"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "15000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Couscous au Poisson (Dorade)",
-                    "en": "Couscous au Poisson (Dorade)"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "15000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Riz aux Fruits de Mer",
-                    "en": "Riz aux Fruits de Mer"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "20500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Spaghetti à la Viande de Veau",
-                    "en": "Spaghetti à la Viande de Veau"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "14000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Mloukhia à la Viande de Veau",
-                    "en": "Mloukhia à la Viande de Veau"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "14000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Haricot au Poulet",
-                    "en": "Haricot au Poulet"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Kamounia à la Viande de Veau",
-                    "en": "Kamounia à la Viande de Veau"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "14000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "M'hammes à la Viande de Veau",
-                    "en": "M'hammes à la Viande de Veau"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "14000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Lasagne Bolognaise",
-                    "en": "Lasagne Bolognaise"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Chawarma Libanais",
-                    "en": "Chawarma Libanais"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Kafteji au Merguez et Escalopes",
-                    "en": "Kafteji au Merguez et Escalopes"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "13500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Ojjja Escalope de Dinde",
-                    "en": "Ojjja Escalope de Dinde"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "13500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Ojjja Merguez",
-                    "en": "Ojjja Merguez"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "13500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Ojjja aux Fruits de Mer",
-                    "en": "Ojjja aux Fruits de Mer"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "20500",
-                    "option2": null
-                }
-            }
-        ]
+
+        {
+          "title": { "fr": "Tagine Malsouka", "en": "Malsouka Tajine", "ar": "طاجين ملسوقة" },
+          "description": { "fr": "Plat traditionnel tunisien à base de feuilles malsouka farcies.", "en": "Traditional Tunisian dish with stuffed malsouka sheets.", "ar": "طبق تونسي تقليدي محشو بورق الملسوقة." },
+          "extra": { "fr": "Préparé maison", "en": "Homemade", "ar": "محضّر منزليًا" },
+          "prices": { "option1": "8500" }
+        },
+
+        {
+          "title": { "fr": "Couscous au Poulet", "en": "Chicken Couscous", "ar": "كسكسي بالدجاج" },
+          "description": { "fr": "Couscous traditionnel servi avec poulet et légumes.", "en": "Traditional couscous with chicken and vegetables.", "ar": "كسكسي تونسي تقليدي بالدجاج والخضار." },
+          "extra": { "fr": "Bouillon maison", "en": "Homemade broth", "ar": "مرق منزلي" },
+          "prices": { "option1": "14000" }
+        },
+
+        {
+          "title": { "fr": "Couscous au Merguez", "en": "Merguez Couscous", "ar": "كسكسي بالمرقاز" },
+          "description": { "fr": "Couscous tunisien accompagné de merguez grillés.", "en": "Tunisian couscous served with grilled merguez sausages.", "ar": "كسكسي تونسي يقدم مع مرقاز مشوي." },
+          "extra": { "fr": "Harissa artisanale", "en": "Homemade harissa", "ar": "هريسة منزلية" },
+          "prices": { "option1": "15000" }
+        },
+
+        {
+          "title": { "fr": "Couscous au Poisson", "en": "Fish Couscous", "ar": "كسكسي بالسمك" },
+          "description": { "fr": "Couscous au poisson avec légumes frais.", "en": "Fish couscous with fresh vegetables.", "ar": "كسكسي بالسمك مع الخضار الطازجة." },
+          "extra": { "fr": "Poisson frais du jour", "en": "Fresh daily fish", "ar": "سمك طازج يوميًا" },
+          "prices": { "option1": "14000" }
+        },
+
+        {
+          "title": { "fr": "Couscous à la Viande de Veau", "en": "Veal Couscous", "ar": "كسكسي بلحم العجل" },
+          "description": { "fr": "Couscous servi avec viande de veau tendre.", "en": "Couscous served with tender veal.", "ar": "كسكسي يقدم مع لحم العجل الطري." },
+          "extra": { "fr": "Cuisson lente", "en": "Slow cooked", "ar": "مطهو على نار هادئة" },
+          "prices": { "option1": "15000" }
+        },
+
+        {
+          "title": { "fr": "Couscous au Poisson (Dorade)", "en": "Couscous with Sea Bream", "ar": "كسكسي بالسمك (دورايد)" },
+          "description": { "fr": "Couscous garni de dorade fraîche.", "en": "Couscous topped with fresh sea bream.", "ar": "كسكسي مزين بالدواريد الطازج." },
+          "extra": { "fr": "Dorade sauvage", "en": "Wild sea bream", "ar": "دواريد برّية" },
+          "prices": { "option1": "15000" }
+        },
+
+        {
+          "title": { "fr": "Riz aux Fruits de Mer", "en": "Seafood Rice", "ar": "أرز بفواكه البحر" },
+          "description": { "fr": "Riz parfumé aux fruits de mer variés.", "en": "Flavored rice with assorted seafood.", "ar": "أرز مع مجموعة متنوعة من فواكه البحر." },
+          "extra": { "fr": "Fruits de mer frais", "en": "Fresh seafood", "ar": "فواكه بحر طازجة" },
+          "prices": { "option1": "20500" }
+        },
+
+        {
+          "title": { "fr": "Spaghetti à la Viande de Veau", "en": "Veal Spaghetti", "ar": "سباغيتي بلحم العجل" },
+          "description": { "fr": "Spaghetti servi avec sauce et viande de veau.", "en": "Spaghetti with veal and sauce.", "ar": "سباغيتي مع لحم العجل وصلصة." },
+          "extra": { "fr": "Sauce maison", "en": "House sauce", "ar": "صلصة منزلية" },
+          "prices": { "option1": "14000" }
+        },
+
+        {
+          "title": { "fr": "Mloukhia à la Viande de Veau", "en": "Mloukhia with Veal", "ar": "ملوخية بلحم العجل" },
+          "description": { "fr": "Mloukhia traditionnelle tunisienne avec viande de veau.", "en": "Traditional Tunisian mloukhia with veal.", "ar": "ملوخية تونسية تقليدية مع لحم العجل." },
+          "extra": { "fr": "Cuisson lente", "en": "Slow cooked", "ar": "مطهوة على نار هادئة" },
+          "prices": { "option1": "14000" }
+        },
+
+        {
+          "title": { "fr": "Haricot au Poulet", "en": "Bean Stew with Chicken", "ar": "لوبيا بالدجاج" },
+          "description": { "fr": "Plat de haricots tunisiens avec poulet.", "en": "Tunisian bean stew with chicken.", "ar": "طبق لوبيا تونسي مع الدجاج." },
+          "extra": { "fr": "Riche en fibres", "en": "Rich in fiber", "ar": "غني بالألياف" },
+          "prices": { "option1": "12500" }
+        },
+
+        {
+          "title": { "fr": "Kamounia à la Viande de Veau", "en": "Cumin Stew with Veal", "ar": "كمونية بلحم العجل" },
+          "description": { "fr": "Plat épicé tunisien à base de viande et cumin.", "en": "Spicy Tunisian stew with veal and cumin.", "ar": "طبق تونسي حار بلحم العجل والكمون." },
+          "extra": { "fr": "Épices traditionnelles", "en": "Traditional spices", "ar": "توابل تقليدية" },
+          "prices": { "option1": "14000" }
+        },
+
+        {
+          "title": { "fr": "M'hammes à la Viande de Veau", "en": "Mhammes with Veal", "ar": "محمص بلحم العجل" },
+          "description": { "fr": "Pâtes tunisiennes traditionnelles au veau.", "en": "Traditional Tunisian pasta with veal.", "ar": "محمص تونسي تقليدي مع لحم العجل." },
+          "extra": { "fr": "Préparé maison", "en": "Homemade", "ar": "محضّر منزليًا" },
+          "prices": { "option1": "14000" }
+        },
+
+        {
+          "title": { "fr": "Lasagne Bolognaise", "en": "Lasagna Bolognese", "ar": "لازانيا بولونيز" },
+          "description": { "fr": "Lasagnes traditionnelles à la sauce bolognaise.", "en": "Traditional lasagna with Bolognese sauce.", "ar": "لازانيا تقليدية بصلصة بولونيز." },
+          "extra": { "fr": "Fromage gratiné", "en": "Gratinated cheese", "ar": "جبن مبشور" },
+          "prices": { "option1": "12500" }
+        },
+
+        {
+          "title": { "fr": "Chawarma Libanais", "en": "Lebanese Shawarma", "ar": "شاورما لبنانية" },
+          "description": { "fr": "Shawarma style libanais servie avec sauces.", "en": "Lebanese-style shawarma served with sauces.", "ar": "شاورما على الطريقة اللبنانية مع صلصات." },
+          "extra": { "fr": "Garlic sauce", "en": "Garlic sauce", "ar": "صلصة الثوم" },
+          "prices": { "option1": "12000" }
+        },
+
+        {
+          "title": { "fr": "Kafteji au Merguez et Escalopes", "en": "Kafteji with Merguez & Cutlets", "ar": "كفتاجي بالمرقاز والإسكالوب" },
+          "description": { "fr": "Plat tunisien frit accompagné de merguez et escalopes.", "en": "Tunisian fried dish with merguez and cutlets.", "ar": "طبق تونسي مقلي مع المرقاز والإسكالوب." },
+          "extra": { "fr": "Servi avec œuf", "en": "Served with egg", "ar": "يُقدّم مع بيضة" },
+          "prices": { "option1": "13500" }
+        },
+
+        {
+          "title": { "fr": "Ojjja Escalope de Dinde", "en": "Turkey Escalope Ojjja", "ar": "عجة بإسكالوب الديك الرومي" },
+          "description": { "fr": "Ojjja tunisienne aux escalopes de dinde.", "en": "Tunisian ojjja with turkey escalope.", "ar": "عجة تونسية بإسكالوب الديك الرومي." },
+          "extra": { "fr": "Œufs frais", "en": "Fresh eggs", "ar": "بيض طازج" },
+          "prices": { "option1": "13500" }
+        },
+
+        {
+          "title": { "fr": "Ojjja Merguez", "en": "Merguez Ojjja", "ar": "عجة بالمرقاز" },
+          "description": { "fr": "Ojjja tunisienne à base de merguez.", "en": "Tunisian ojjja with merguez.", "ar": "عجة تونسية بالمرقاز." },
+          "extra": { "fr": "Plat épicé", "en": "Spicy dish", "ar": "طبق حار" },
+          "prices": { "option1": "13500" }
+        },
+
+        {
+          "title": { "fr": "Ojjja aux Fruits de Mer", "en": "Seafood Ojjja", "ar": "عجة بفواكه البحر" },
+          "description": { "fr": "Ojjja tunisienne aux fruits de mer variés.", "en": "Tunisian ojjja with assorted seafood.", "ar": "عجة تونسية بفواكه البحر." },
+          "extra": { "fr": "Fruits de mer frais", "en": "Fresh seafood", "ar": "فواكه بحر طازجة" },
+          "prices": { "option1": "20500" }
+        }
+      ]
     },
+
     {
-        "category": {
-            "fr": "Grillades",
-            "en": "Grillades"
+      "category": { "fr": "Grillades", "en": "Grills", "ar": "مشاوي" },
+      "items": [
+        {
+          "title": { "fr": "Grillade d'Agneau", "en": "Grilled Lamb", "ar": "مشوي لحم غنم" },
+          "description": { "fr": "Viande d'agneau grillée au feu de bois.", "en": "Wood-grilled lamb meat.", "ar": "لحم غنم مشوي على الفحم." },
+          "extra": { "fr": "Servi avec salade", "en": "Served with salad", "ar": "يُقدّم مع سلطة" },
+          "prices": { "option1": "25500" }
         },
-        "image": "",
-        "items": [
-            {
-                "title": {
-                    "fr": "Grillade d'Agneau",
-                    "en": "Grillade d'Agneau"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "25500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Grillade Variée",
-                    "en": "Grillade Variée"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "25500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Foie d'Agneau Grillé",
-                    "en": "Foie d'Agneau Grillé"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "15000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Merguez Grillé",
-                    "en": "Merguez Grillé"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "9500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "1/2 Poulet Rôti",
-                    "en": "1/2 Poulet Rôti"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Poulet Grillé",
-                    "en": "Poulet Grillé"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Escalope de Dinde Grillée",
-                    "en": "Escalope de Dinde Grillée"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Steak de Dinde Grillé",
-                    "en": "Steak de Dinde Grillé"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Escalope de Dinde Panée",
-                    "en": "Escalope de Dinde Panée"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Poulet Farci",
-                    "en": "Poulet Farci"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "12500",
-                    "option2": null
-                }
-            }
-        ]
+
+        {
+          "title": { "fr": "Grillade Variée", "en": "Mixed Grill", "ar": "مشاوي مشكلة" },
+          "description": { "fr": "Assortiment de viandes grillées.", "en": "Assorted grilled meats.", "ar": "مجموعة متنوعة من اللحوم المشوية." },
+          "extra": { "fr": "Sauces maison", "en": "House sauces", "ar": "صلصات منزلية" },
+          "prices": { "option1": "25500" }
+        },
+
+        {
+          "title": { "fr": "Foie d'Agneau Grillé", "en": "Grilled Lamb Liver", "ar": "كبدة غنم مشوية" },
+          "description": { "fr": "Foie d'agneau grillé à la tunisienne.", "en": "Tunisian-style grilled lamb liver.", "ar": "كبدة غنم مشوية على الطريقة التونسية." },
+          "extra": { "fr": "Epices traditionnelles", "en": "Traditional spices", "ar": "بهارات تقليدية" },
+          "prices": { "option1": "15000" }
+        },
+
+        {
+          "title": { "fr": "Merguez Grillé", "en": "Grilled Merguez", "ar": "مرقاز مشوي" },
+          "description": { "fr": "Saucisses merguez grillées.", "en": "Grilled merguez sausages.", "ar": "نقانق المرقاز المشوية." },
+          "extra": { "fr": "Servi avec frites", "en": "Served with fries", "ar": "يُقدّم مع بطاطا مقلية" },
+          "prices": { "option1": "9500" }
+        },
+
+        {
+          "title": { "fr": "1/2 Poulet Rôti", "en": "1/2 Roasted Chicken", "ar": "نصف دجاجة مشوية" },
+          "description": { "fr": "Demi-poulet rôti et assaisonné.", "en": "Half roasted seasoned chicken.", "ar": "نصف دجاجة مشوية ومتبّلة." },
+          "extra": { "fr": "Servi avec salade", "en": "Served with salad", "ar": "يُقدّم مع سلطة" },
+          "prices": { "option1": "12500" }
+        },
+
+        {
+          "title": { "fr": "Poulet Grillé", "en": "Grilled Chicken", "ar": "دجاج مشوي" },
+          "description": { "fr": "Poulet grillé tendre et juteux.", "en": "Tender and juicy grilled chicken.", "ar": "دجاج مشوي طري وعصاري." },
+          "extra": { "fr": "Assaisonnement maison", "en": "House seasoning", "ar": "بهارات منزلية" },
+          "prices": { "option1": "12000" }
+        },
+
+        {
+          "title": { "fr": "Escalope de Dinde Grillée", "en": "Grilled Turkey Escalope", "ar": "إسكالوب ديك رومي مشوي" },
+          "description": { "fr": "Escalope de dinde grillée et assaisonnée.", "en": "Seasoned grilled turkey escalope.", "ar": "إسكالوب ديك رومي مشوي ومتبّل." },
+          "extra": { "fr": "Servi avec frites", "en": "Served with fries", "ar": "يُقدّم مع بطاطا" },
+          "prices": { "option1": "12000" }
+        },
+
+        {
+          "title": { "fr": "Steak de Dinde Grillé", "en": "Grilled Turkey Steak", "ar": "ستيک ديك رومي مشوي" },
+          "description": { "fr": "Steak de dinde grillé tendre.", "en": "Tender grilled turkey steak.", "ar": "ستيک ديك رومي مشوي طري." },
+          "extra": { "fr": "Mariné maison", "en": "House marinade", "ar": "تتبيلة منزلية" },
+          "prices": { "option1": "12000" }
+        },
+
+        {
+          "title": { "fr": "Escalope de Dinde Panée", "en": "Breaded Turkey Escalope", "ar": "إسكالوب ديك رومي مقلي" },
+          "description": { "fr": "Escalope panée croustillante.", "en": "Crispy breaded turkey escalope.", "ar": "إسكالوب ديك رومي مقلي مقرمش." },
+          "extra": { "fr": "Servi avec citron", "en": "Served with lemon", "ar": "يقدّم مع ليمون" },
+          "prices": { "option1": "12000" }
+        },
+
+        {
+          "title": { "fr": "Poulet Farci", "en": "Stuffed Chicken", "ar": "دجاج محشي" },
+          "description": { "fr": "Poulet farci aux épices et légumes.", "en": "Chicken stuffed with spices and vegetables.", "ar": "دجاج محشي بالتوابل والخضار." },
+          "extra": { "fr": "Cuisson au four", "en": "Oven cooked", "ar": "مطهو بالفرن" },
+          "prices": { "option1": "12500" }
+        }
+      ]
     },
+
     {
-        "category": {
-            "fr": "Poissons du Jour",
-            "en": "Poissons du Jour"
+      "category": { "fr": "Poissons du Jour", "en": "Fish of the Day", "ar": "أسماك اليوم" },
+      "items": [
+        {
+          "title": { "fr": "Poisson Grillé – 1 Tranche Thon", "en": "Grilled Fish – 1 Tuna Slice", "ar": "سمك مشوي – شريحة تن" },
+          "description": { "fr": "Tranche de thon frais grillé.", "en": "Fresh grilled tuna slice.", "ar": "شريحة تن طازج مشوي." },
+          "extra": { "fr": "Servi avec salade et frites", "en": "Served with salad and fries", "ar": "يُقدّم مع سلطة وبطاطا" },
+          "prices": { "option1": "15000" }
         },
-        "image": "",
-        "items": [
-            {
-                "title": {
-                    "fr": "Poisson Grillé – 1 Tranche Thon",
-                    "en": "Poisson Grillé – 1 Tranche Thon"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "15000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Poisson Grillé – 2 Dorades Sauvages",
-                    "en": "Poisson Grillé – 2 Dorades Sauvages"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "18500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Poisson Grillé – 1 Loup",
-                    "en": "Poisson Grillé – 1 Loup"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "16500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Poisson Grillé – 1 Dorade",
-                    "en": "Poisson Grillé – 1 Dorade"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "16000",
-                    "option2": null
-                }
-            }
-        ]
+
+        {
+          "title": { "fr": "Poisson Grillé – 2 Dorades Sauvages", "en": "Grilled Fish – 2 Wild Sea Bream", "ar": "سمك مشوي – 2 دورايد برّية" },
+          "description": { "fr": "Dorades sauvages grillées au feu de bois.", "en": "Wild sea bream grilled over wood fire.", "ar": "دورايد برّية مشوية على الفحم." },
+          "extra": { "fr": "Poisson sauvage frais", "en": "Fresh wild fish", "ar": "سمك برّي طازج" },
+          "prices": { "option1": "18500" }
+        },
+
+        {
+          "title": { "fr": "Poisson Grillé – 1 Loup", "en": "Grilled Fish – 1 Seabass", "ar": "سمك مشوي – لوپ" },
+          "description": { "fr": "Loup grillé épaulé de légumes.", "en": "Grilled seabass served with vegetables.", "ar": "سمك لوپ مشوي يقدم مع خضار." },
+          "extra": { "fr": "Poisson du jour", "en": "Fresh daily fish", "ar": "سمك اليوم الطازج" },
+          "prices": { "option1": "16500" }
+        },
+
+        {
+          "title": { "fr": "Poisson Grillé – 1 Dorade", "en": "Grilled Fish – 1 Sea Bream", "ar": "سمك مشوي – دورايد" },
+          "description": { "fr": "Dorade grillée accompagnée de garnitures.", "en": "Grilled sea bream with sides.", "ar": "دورايد مشوية مع أطباق جانبية." },
+          "extra": { "fr": "Servi avec citron frais", "en": "Served with fresh lemon", "ar": "يقدّم مع ليمون طازج" },
+          "prices": { "option1": "16000" }
+        }
+      ]
     },
+
     {
-        "category": {
-            "fr": "Boissons",
-            "en": "Boissons"
+      "category": { "fr": "Boissons", "en": "Drinks", "ar": "المشروبات" },
+      "items": [
+        {
+          "title": { "fr": "Boisson Gazeuse Plastique 1L", "en": "Soft Drink Plastic 1L", "ar": "مشروب غازي بلاستيك 1 لتر" },
+          "description": { "fr": "Boisson gazeuse rafraîchissante 1L.", "en": "Refreshing 1L soft drink.", "ar": "مشروب غازي منعش 1 لتر." },
+          "extra": { "fr": "Servie fraîche", "en": "Served cold", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "4000" }
         },
-        "image": "",
-        "items": [
-            {
-                "title": {
-                    "fr": "Boisson Gazeuse Plastique 1L",
-                    "en": "Boisson Gazeuse Plastique 1L"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "4000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Boisson Gazeuse Plastique 0.5L",
-                    "en": "Boisson Gazeuse Plastique 0.5L"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "2500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Boisson Gazeuse 20cl",
-                    "en": "Boisson Gazeuse 20cl"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "1500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Boisson Gazeuse Canette",
-                    "en": "Boisson Gazeuse Canette"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "2500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Eau Minérale 1.5L",
-                    "en": "Eau Minérale 1.5L"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "1500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Eau Minérale 0.5L",
-                    "en": "Eau Minérale 0.5L"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "1000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Eau Minérale Gazeifiée 1L",
-                    "en": "Eau Minérale Gazeifiée 1L"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "3000",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Eau Minérale Gazeifiée 0.5L",
-                    "en": "Eau Minérale Gazeifiée 0.5L"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "1500",
-                    "option2": null
-                }
-            }
-        ]
+
+        {
+          "title": { "fr": "Boisson Gazeuse Plastique 0.5L", "en": "Soft Drink Plastic 0.5L", "ar": "مشروب غازي بلاستيك 0.5 لتر" },
+          "description": { "fr": "Boisson gazeuse rafraîchissante.", "en": "Refreshing soft drink.", "ar": "مشروب غازي منعش." },
+          "extra": { "fr": "Servie fraîche", "en": "Cold served", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "2500" }
+        },
+
+        {
+          "title": { "fr": "Boisson Gazeuse 20cl", "en": "Soft Drink 20cl", "ar": "مشروب غازي 20cl" },
+          "description": { "fr": "Boisson gazeuse au format 20cl.", "en": "Soft drink in 20cl format.", "ar": "مشروب غازي بحجم 20cl." },
+          "extra": { "fr": "Servie froide", "en": "Served cold", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "1500" }
+        },
+
+        {
+          "title": { "fr": "Boisson Gazeuse Canette", "en": "Soft Drink Can", "ar": "مشروب غازي كانيت" },
+          "description": { "fr": "Canette de boisson gazeuse.", "en": "Soft drink can.", "ar": "علبة مشروب غازي." },
+          "extra": { "fr": "Servie fraîche", "en": "Cold served", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "2500" }
+        },
+
+        {
+          "title": { "fr": "Eau Minérale 1.5L", "en": "Mineral Water 1.5L", "ar": "ماء معدني 1.5 لتر" },
+          "description": { "fr": "Eau minérale naturelle 1.5L.", "en": "Natural mineral water 1.5L.", "ar": "ماء معدني طبيعي 1.5 لتر." },
+          "extra": { "fr": "Servie fraîche", "en": "Served cold", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "1500" }
+        },
+
+        {
+          "title": { "fr": "Eau Minérale 0.5L", "en": "Mineral Water 0.5L", "ar": "ماء معدني 0.5 لتر" },
+          "description": { "fr": "Eau minérale 0.5L.", "en": "Mineral water 0.5L.", "ar": "ماء معدني 0.5 لتر." },
+          "extra": { "fr": "Servie froide", "en": "Cold served", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "1000" }
+        },
+
+        {
+          "title": { "fr": "Eau Minérale Gazeifiée 1L", "en": "Sparkling Mineral Water 1L", "ar": "ماء معدني غازي 1 لتر" },
+          "description": { "fr": "Eau gazeuse rafraîchissante.", "en": "Refreshing sparkling water.", "ar": "ماء غازي منعش." },
+          "extra": { "fr": "Servie fraîche", "en": "Served cold", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "3000" }
+        },
+
+        {
+          "title": { "fr": "Eau Minérale Gazeifiée 0.5L", "en": "Sparkling Mineral Water 0.5L", "ar": "ماء معدني غازي 0.5 لتر" },
+          "description": { "fr": "Eau gazeuse au format 0.5L.", "en": "Sparkling water 0.5L.", "ar": "ماء غازي بحجم 0.5 لتر." },
+          "extra": { "fr": "Servie froide", "en": "Served cold", "ar": "تُقدّم باردة" },
+          "prices": { "option1": "1500" }
+        }
+      ]
     },
+
     {
-        "category": {
-            "fr": "Desserts",
-            "en": "Desserts"
+      "category": { "fr": "Desserts", "en": "Desserts", "ar": "الحلويات" },
+      "items": [
+        {
+          "title": { "fr": "Fruits de Saison (Grenade)", "en": "Seasonal Fruits (Pomegranate)", "ar": "فاكهة الموسم (رمان)" },
+          "description": { "fr": "Fruits de saison frais.", "en": "Fresh seasonal fruits.", "ar": "فاكهة موسمية طازجة." },
+          "extra": { "fr": "Fraîchement coupé", "en": "Freshly cut", "ar": "مقطّع حديثًا" },
+          "prices": { "option1": "2500" }
         },
-        "image": "",
-        "items": [
-            {
-                "title": {
-                    "fr": "Fruits de Saison (Grenade)",
-                    "en": "Fruits de Saison (Grenade)"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": "2500",
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Fruits de Saison",
-                    "en": "Fruits de Saison"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": null,
-                    "option2": null
-                }
-            },
-            {
-                "title": {
-                    "fr": "Jus d’Orange",
-                    "en": "Jus d’Orange"
-                },
-                "description": {
-                    "fr": "",
-                    "en": ""
-                },
-                "extra": {
-                    "fr": "",
-                    "en": ""
-                },
-                "prices": {
-                    "option1": null,
-                    "option2": null
-                }
-            }
-        ]
+
+        {
+          "title": { "fr": "Fruits de Saison", "en": "Seasonal Fruits", "ar": "فاكهة الموسم" },
+          "description": { "fr": "Sélection variée de fruits de saison.", "en": "Assorted seasonal fruits.", "ar": "مجموعة متنوعة من فواكه الموسم." },
+          "extra": { "fr": "Frais du jour", "en": "Fresh of the day", "ar": "طازج اليوم" },
+          "prices": { "option1": null }
+        },
+
+        {
+          "title": { "fr": "Jus d’Orange", "en": "Orange Juice", "ar": "عصير برتقال" },
+          "description": { "fr": "Jus d'orange pressé frais.", "en": "Freshly squeezed orange juice.", "ar": "عصير برتقال معصور طازج." },
+          "extra": { "fr": "Sans sucre ajouté", "en": "No added sugar", "ar": "بدون سكر مضاف" },
+          "prices": { "option1": null }
+        }
+      ]
     }
-]
+
+  ]
+
