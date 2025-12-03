@@ -1505,3 +1505,12 @@ menu_resto_delete: Supprimer
 -
 confirm_delete: ÃŠtes-vous sÃ»r de vouloir supprimer cet Ã©lÃ©mentÂ ?
 -
+-
+menu_resto_upload_image: Télécharger une image
+-
+menu_resto_upload_success: Image téléchargée avec succès.
+-
+menu_resto_upload_error: Impossible de télécharger l'image.
+-
+menu_resto_upload_invalid_type: Veuillez télécharger une image JPG, PNG ou GIF.
+-

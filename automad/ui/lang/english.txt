@@ -1709,5 +1709,13 @@ menu_resto_edit: Edit
 -
 menu_resto_delete: Delete
 -
+menu_resto_upload_image: Upload image
+-
+menu_resto_upload_success: Image uploaded successfully.
+-
+menu_resto_upload_error: Could not upload the image.
+-
+menu_resto_upload_invalid_type: Please upload a JPG, PNG or GIF image.
+-
 confirm_delete: Are you sure you want to delete this entry?
 -

@@ -1,46 +1,540 @@
 [
     {
-        "category": "Starter",
-        "image": "/packages/module/restaurant/assets/img/menu/starter.png",
-        "items": [
-            {
-                "title": "Market salad",
-                "description": "Fresh vegetables, citrus dressing",
-                "image": "/packages/module/restaurant/assets/img/menu/salad.png",
-                "prices": {
-                    "option1": "$8",
-                    "option2": "$10"
-                },
-                "extra": "Gluten-free"
-            }
-        ]
-    },
-    {
-        "category": "cat 2",
+        "category": "Hors d'Oeuvre",
         "image": "",
         "items": [
             {
-                "title": "pro",
-                "description": "1",
-                "extra": "55",
+                "title": "Salade Tunisienne au Thon",
+                "description": "Salade Tunisienne au Thon",
+                "extra": "",
                 "prices": {
-                    "option1": "2",
-                    "option2": "5"
+                    "option1": "5000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Salade Grill\u00e9e au Thon",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "5000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Salade Vari\u00e9e au Thon",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "4000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Omelette au Thon",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "4000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Omelette au Thon & Fromage",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "5000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Omelette Fromage & Crevettes",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "5000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Brick au Thon",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "3000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Brick aux Crevettes",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "4000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Soupe de Poisson",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "3000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Plat de Frites",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "4000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "\u0152uf \u00e0 la Sauce",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "2000",
+                    "option2": ""
+                }
+            },
+            {
+                "title": "Soupe de Lentilles",
+                "description": "",
+                "extra": "",
+                "prices": {
+                    "option1": "4000",
+                    "option2": ""
                 }
             }
         ]
     },
     {
-        "category": "cat 3",
+        "category": "Plats du Jour",
         "image": "",
         "items": [
             {
-                "title": "t3",
-                "description": "t3",
-                "extra": "t3",
+                "title": "Spaghetti aux Fruits de Mer",
+                "description": null,
+                "extra": null,
                 "prices": {
-                    "option1": "2",
-                    "option2": "3"
+                    "option1": "20500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Tagine Malsouka",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "8500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Couscous au Poulet",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "14000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Couscous au Merguez",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "15000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Couscous au Poisson",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "14000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Couscous \u00e0 la Viande de Veau",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "15000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Couscous au Poisson (Dorade)",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "15000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Riz aux Fruits de Mer",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "20500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Spaghetti \u00e0 la Viande de Veau",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "14000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Mloukhia \u00e0 la Viande de Veau",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "14000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Haricot au Poulet",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Kamounia \u00e0 la Viande de Veau",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "14000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "M'hammes \u00e0 la Viande de Veau",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "14000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Lasagne Bolognaise",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Chawarma Libanais",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Kafteji au Merguez et Escalopes",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "13500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Ojjja Escalope de Dinde",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "13500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Ojjja Merguez",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "13500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Ojjja aux Fruits de Mer",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "20500",
+                    "option2": null
+                }
+            }
+        ]
+    },
+    {
+        "category": "Grillades",
+        "image": "",
+        "items": [
+            {
+                "title": "Grillade d'Agneau",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "25500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Grillade Vari\u00e9e",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "25500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Foie d'Agneau Grill\u00e9",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "15000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Merguez Grill\u00e9",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "9500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "1/2 Poulet R\u00f4ti",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Poulet Grill\u00e9",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Escalope de Dinde Grill\u00e9e",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Steak de Dinde Grill\u00e9",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Escalope de Dinde Pan\u00e9e",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Poulet Farci",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "12500",
+                    "option2": null
+                }
+            }
+        ]
+    },
+    {
+        "category": "Poissons du Jour",
+        "image": "",
+        "items": [
+            {
+                "title": "Poisson Grill\u00e9 \u2013 1 Tranche Thon",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "15000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Poisson Grill\u00e9 \u2013 2 Dorades Sauvages",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "18500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Poisson Grill\u00e9 \u2013 1 Loup",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "16500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Poisson Grill\u00e9 \u2013 1 Dorade",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "16000",
+                    "option2": null
+                }
+            }
+        ]
+    },
+    {
+        "category": "Boissons",
+        "image": "",
+        "items": [
+            {
+                "title": "Boisson Gazeuse Plastique 1L",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "4000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Boisson Gazeuse Plastique 0.5L",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "2500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Boisson Gazeuse 20cl",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "1500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Boisson Gazeuse Canette",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "2500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Eau Min\u00e9rale 1.5L",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "1500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Eau Min\u00e9rale 0.5L",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "1000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Eau Min\u00e9rale Gazeifi\u00e9e 1L",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "3000",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Eau Min\u00e9rale Gazeifi\u00e9e 0.5L",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "1500",
+                    "option2": null
+                }
+            }
+        ]
+    },
+    {
+        "category": "Desserts",
+        "image": "",
+        "items": [
+            {
+                "title": "Fruits de Saison (Grenade)",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": "2500",
+                    "option2": null
+                }
+            },
+            {
+                "title": "Fruits de Saison",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": null,
+                    "option2": null
+                }
+            },
+            {
+                "title": "Jus d\u2019Orange",
+                "description": null,
+                "extra": null,
+                "prices": {
+                    "option1": null,
+                    "option2": null
                 }
             }
         ]

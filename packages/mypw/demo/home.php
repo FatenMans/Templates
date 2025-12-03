@@ -14,8 +14,17 @@
             }
         }
 
-        $menuJson = $Automad->Context->get()->get('menuList');
-        $menuData = json_decode($menuJson, true);
+        $menuData = [];
+        $dataFile = AM_BASE_DIR . AM_DIR_SHARED . '/dataMenu.json';
+
+        if (is_readable($dataFile)) {
+            $menuJson = @file_get_contents($dataFile);
+            $decoded = json_decode(trim($menuJson), true);
+
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                $menuData = $decoded;
+            }
+        }
         ?>
 
 
@@ -146,6 +155,12 @@
 
                                         <ul class="meal-items style-two">
                                             <?php foreach ($cat["items"] as $item): ?>
+                                                <?php
+                                                    $description = $item["description"] ?? '';
+                                                    $extra = $item["extra"] ?? '';
+                                                    $price1 = $item["prices"]["option1"] ?? '';
+                                                    $price2 = $item["prices"]["option2"] ?? '';
+                                                ?>
                                                 <li>
                                                     <div class="content">
 
@@ -154,17 +169,25 @@
                                                                 <h4><?= $item["title"] ?></h4>
                                                             </div>
                                                             <div class="price">
-                                                                <span><?= $item["price1"] ?></span>
-                                                                <span><?= $item["price2"] ?></span>
+                                                                <?php if ($price1): ?>
+                                                                    <span><?= $price1 ?></span>
+                                                                <?php endif; ?>
+                                                                <?php if ($price2): ?>
+                                                                    <span><?= $price2 ?></span>
+                                                                <?php endif; ?>
                                                             </div>
                                                         </div>
 
                                                         <div class="bottom">
                                                             <div class="left">
-                                                                <p><?= $item["desc"] ?></p>
+                                                                <?php if ($description): ?>
+                                                                    <p><?= $description ?></p>
+                                                                <?php endif; ?>
                                                             </div>
                                                             <div class="right">
-                                                                <p><?= $item["extra"] ?></p>
+                                                                <?php if ($extra): ?>
+                                                                    <p><?= $extra ?></p>
+                                                                <?php endif; ?>
                                                             </div>
                                                         </div>
 

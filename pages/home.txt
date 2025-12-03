@@ -2,10 +2,6 @@ title: Home
 
 -
 
-hidden: on
-
--
-
 +hero: {
     "time": 1634156753079,
     "blocks": [

@@ -69,14 +69,31 @@ class MenuResto extends AbstractView {
 							data-field="image"
 							data-am-select-image-target
 							placeholder="Image URL"
+							id="am-menu-resto-category-image-field"
 						>
-
+<!-- 
 						<button 
 							type="button" 
 							class="btn btn-outline-secondary"
 							data-am-select-image-open>
 							<i class="bi bi-folder"></i>
+						</button> -->
+
+						<button 
+							type="button" 
+							class="btn btn-outline-primary"
+							data-am-upload-image
+							data-am-upload-target="#am-menu-resto-category-image-field">
+							<i class="bi bi-upload"></i>
+							{$fn(Text::get('menu_resto_upload_image'))}
 						</button>
+
+						<input 
+							type="file"
+							id="am-menu-resto-image-upload"
+							accept="image/*"
+							class="d-none"
+						>
 					</div>
 				</div>
 
@@ -141,6 +158,24 @@ class MenuResto extends AbstractView {
 				<input class="form-control" type="text" data-item-field="extra">
 			</div>
 
+			<div class="col-md-6">
+				<label class="form-label">Image</label>
+				<div class="d-flex align-items-center gap-2">
+					<input 
+						class="form-control" 
+						type="text"
+						data-item-field="image"
+						placeholder="Image URL"
+					>
+					<button 
+						type="button" 
+						class="btn btn-outline-primary"
+						data-am-upload-image>
+						<i class="bi bi-upload"></i>
+					</button>
+				</div>
+			</div>
+
 			<div class="col-md-2 text-end">
 				<button type="button" class="btn btn-danger mt-4" data-remove-item>
 					Remove
@@ -167,6 +202,7 @@ class MenuResto extends AbstractView {
 				(function() {
 					var loadUrl = '$loadUrl';
 					var saveUrl = '$saveUrl';
+					var uploadUrl = '?controller=MenuResto::uploadImage';
 
 					var list = document.getElementById('am-menu-resto-list');
 					var addBtn = document.getElementById('am-menu-resto-add');
@@ -175,6 +211,9 @@ class MenuResto extends AbstractView {
 					var addItemBtn = document.getElementById('am-menu-resto-add-item');
 					var cancelBtn = document.getElementById('am-menu-resto-cancel');
 					var template = document.getElementById('am-menu-resto-item-template');
+					var uploadInput = document.getElementById('am-menu-resto-image-upload');
+					var currentImageField = null;
+					var currentUploadButton = null;
 
 					var data = [];
 					var currentIndex = null;
@@ -257,6 +296,50 @@ class MenuResto extends AbstractView {
 
 
 
+					var bindUploadButton = function(button) {
+						if (!button || button.dataset.uploadBound === '1') {
+							return;
+						}
+
+						button.dataset.uploadBound = '1';
+
+						button.addEventListener('click', function(event) {
+							event.preventDefault();
+							event.stopPropagation();
+
+							if (!uploadInput) {
+								return;
+							}
+
+							var targetSelector = button.getAttribute('data-am-upload-target');
+
+							if (targetSelector) {
+								currentImageField = document.querySelector(targetSelector);
+							}
+
+							if (!currentImageField) {
+								var card = button.closest('[data-item-card]');
+								if (card) {
+									currentImageField = card.querySelector('[data-item-field="image"]');
+								}
+							}
+
+							if (!currentImageField) {
+								currentImageField = document.querySelector('[data-field="image"]');
+							}
+
+							if (!currentImageField) {
+								return;
+							}
+
+							currentUploadButton = button;
+							uploadInput.value = '';
+							uploadInput.click();
+						});
+					};
+
+					document.querySelectorAll('[data-am-upload-image]').forEach(bindUploadButton);
+
 					function addItem(item) {
 						item = item || {};
 						if (!template) return;
@@ -276,6 +359,10 @@ class MenuResto extends AbstractView {
 							if (confirm('{$fn($confirmDelete)}')) {
 								event.target.closest('[data-item-card]').remove();
 							}
+						});
+
+						clone.querySelectorAll('[data-am-upload-image]').forEach(function(button) {
+							bindUploadButton(button);
 						});
 
 						itemsContainer.appendChild(clone);
@@ -385,6 +472,79 @@ class MenuResto extends AbstractView {
 						event.preventDefault();
 						save();
 					});
+
+					var uploadErrorText = "{$fn(Text::get('menu_resto_upload_error'))}";
+
+					if (uploadInput) {
+						var resetUploadState = function() {
+							currentImageField = null;
+							currentUploadButton = null;
+						};
+
+						uploadInput.addEventListener('change', function() {
+							var file = uploadInput.files[0];
+
+							if (!file || !currentImageField) {
+								return;
+							}
+
+							uploadInput.value = '';
+
+							var formData = new FormData();
+							formData.append('file', file);
+
+							if (currentUploadButton) {
+								currentUploadButton.disabled = true;
+							}
+
+							fetch(uploadUrl, {
+								method: 'POST',
+								body: formData
+							})
+							.then(function(res) { return res.json(); })
+							.then(function(payload) {
+								if (currentUploadButton) {
+									currentUploadButton.disabled = false;
+								}
+
+								if (payload.error) {
+									if (window.Automad && window.Automad.Notify) {
+										window.Automad.Notify.error(payload.error);
+									} else {
+										alert(payload.error);
+									}
+
+									resetUploadState();
+
+									return;
+								}
+
+								if (payload.buffer) {
+									currentImageField.value = payload.buffer;
+									previewImageField(currentImageField, payload.buffer);
+								}
+
+								if (payload.success && window.Automad && window.Automad.Notify) {
+									window.Automad.Notify.success(payload.success);
+								}
+
+								resetUploadState();
+							})
+							.catch(function() {
+								if (currentUploadButton) {
+									currentUploadButton.disabled = false;
+								}
+
+								if (window.Automad && window.Automad.Notify) {
+									window.Automad.Notify.error(uploadErrorText);
+								} else {
+									alert(uploadErrorText);
+								}
+
+								resetUploadState();
+							});
+						});
+					}
 
 					fetchMenu();
 				})();

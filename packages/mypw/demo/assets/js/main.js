@@ -53,6 +53,7 @@
 				$(this).siblings('.active').removeClass('active');
 				$(this).addClass('active');
 				event.preventDefault();
+				console.log('button ',event);
 			});
 
 			/* Filter active */

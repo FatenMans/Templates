@@ -108,4 +108,52 @@ class MenuRestoController {
 
 		return $Response;
 	}
+
+	public static function uploadImage() {
+		$Response = new Response();
+
+		if (empty($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
+			$Response->setError(Text::get('menu_resto_upload_error'));
+
+			return $Response;
+		}
+
+		$file = $_FILES['file'];
+
+		if (!is_uploaded_file($file['tmp_name'])) {
+			$Response->setError(Text::get('menu_resto_upload_error'));
+
+			return $Response;
+		}
+
+		$extension = FileSystem::getImageExtensionFromMimeType($file['tmp_name']);
+
+		if (!$extension) {
+			$Response->setError(Text::get('menu_resto_upload_invalid_type'));
+
+			return $Response;
+		}
+
+		$directory = AM_BASE_DIR . AM_DIR_SHARED . '/images';
+
+		FileSystem::makeDir($directory);
+
+		$filename = uniqid('menu-resto-', true) . $extension;
+		$target = $directory . '/' . $filename;
+
+		if (!move_uploaded_file($file['tmp_name'], $target)) {
+			$Response->setError(Text::get('menu_resto_upload_error'));
+
+			return $Response;
+		}
+
+		@chmod($target, AM_PERM_FILE);
+
+		$url = rtrim(AM_DIR_SHARED, '/') . '/images/' . $filename;
+
+		$Response->setBuffer($url);
+		$Response->setSuccess(Text::get('menu_resto_upload_success'));
+
+		return $Response;
+	}
 }

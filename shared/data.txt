@@ -12,6 +12,33 @@ brand: <svg width="1.65em" height="1.65em" viewBox="0 0 16 16" class="bi bi-circ
 
 -
 
+listSlider: [
+  {
+    "titleSmall": "Purchase today. just",
+    "price": "$65",
+    "title": "Special Offer Cheese Burger",
+    "description": "Plan upon yet way get cold spot its week. Almost do am or limits hearts. Resolve parties but why she shewing know.",
+    "buttonText": "Order Now",
+    "buttonUrl": "/shop",
+    "imageMain": "/packages/mypw/demo/assets/img/illustration/3.png",
+    "imageShape1": "/packages/mypw/demo/assets/img/shape/22.png",
+    "imageShape2": "/packages/mypw/demo/assets/img/shape/23.png"
+  },
+  {
+    "titleSmall": "Purchase today. just",
+    "price": "$58",
+    "title": "French Break Cheesy Pizza",
+    "description": "Plan upon yet way get cold spot its week. Almost do am or limits hearts. Resolve parties but why she shewing know.",
+    "buttonText": "Order Now",
+    "buttonUrl": "/shop",
+    "imageMain": "/packages/mypw/demo/assets/img/illustration/pizza.png",
+    "imageShape1": "/packages/mypw/demo/assets/img/shape/22.png",
+    "imageShape2": "/packages/mypw/demo/assets/img/shape/24.png"
+  }
+]
+
+-
+
 imageAppleTouchIcon: /shared/apple-touch-icon.png
 
 -
