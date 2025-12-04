@@ -16,14 +16,14 @@
                                     @{ brand | def (@{ sitename })}
                                 <@ end @> 
                         <p>
-                            @{ footerdescrption | def ('Discover culinary delights recipes and inspiration in our food haven.') }
+                            @{ footerdescrption | def ('Découvrez des délices culinaires, des recettes et de l’inspiration dans notre havre gourmand.') }
                             
                         </p>
                         <ul class="opening-list">
-                            <li>@{ footeroptiontitre1 | def ('Mon  -  Fri ') }
+                            <li>@{ footeroptiontitre1 | def ('Lun  -  Ven ') }
                                 <span class="text-end">@{ footerdate1 | def ('8:00 AM  -  6:00 PM') }</span>
                             </li>
-                            <li>@{ footeroptiontitre2 | def ('Saturday') }
+                            <li>@{ footeroptiontitre2 | def ('Samedi') }
                                  <span class="text-end">@{ footerdate2 | def ('9:00 AM  -  5:00 PM') }</span>
                             </li>
                         </ul>                  
@@ -34,7 +34,7 @@
                 <!-- Singel Item -->
                 <div class="col-lg-2 col-md-6 mt-50 footer-item pl-50 pl-md-15 pl-xs-15">
                     <div class="f-item link">
-                        <h4 class="widget-title">Explore</h4>
+                        <h4 class="widget-title">Explorez</h4>
                         <@ pagelist {
                             type: 'all',
                             context: '/',
@@ -54,7 +54,7 @@
                 <!-- Singel Item -->
                 <div class="col-lg-3 col-md-6 footer-item  mt-50">
                     <div class="f-item contact">
-                        <h4 class="widget-title">Contact Info</h4>
+                        <h4 class="widget-title">Infos de contact</h4>
                         <ul class="contact-widget">
                             <li>
                                 <div class="icon">
@@ -90,7 +90,7 @@
                     <div class="f-item newsletter">
                          
                         <div class="footer-socila-items mt-30">
-                            <h4>Social Meida: </h4>
+                            <h4>Réseaux sociaux: </h4>
                             <ul class="footer-social">
                                 
                                 <li><a href="@{ socialFacebook }"><i class="fab fa-facebook-f"></i></a></li>

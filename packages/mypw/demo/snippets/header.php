@@ -307,7 +307,7 @@
                                 <@ end @>
                             
                         </div>
-                        <p> @{ modalDescription | def ('Arrived compass prepare an on as. Reasonable particular on my it in sympathize. Size now easy eat hand how. Unwilling he departure elsewhere dejection at. Heart large seems may purse means few blind.') }
+                        <p> @{ modalDescription | def ('Arrivé, la boussole se prépare comme prévu. Un aspect particulier raisonnable me fait compatir. La taille rend maintenant facile de manger à la main ainsi. Il répugnait à partir ailleurs, accablé de découragement. Le cœur, vaste, semble pouvoir se consacrer à quelques aveugles.') }
                             
                         </p>
                     </div>

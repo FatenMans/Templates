@@ -29,8 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = (object) [
         'to' => $replyAddress,
         'from' => $replyAddress,
-        'success' => ' Thank you! Your message has been sent. ',
-        'error' => ' Please fill in all required fields! '
+        'success' => 'Merci ! Votre message a été envoyé. ',
+        'error' => ' Veuillez remplir tous les champs obligatoires! '
     ];
 
     $feedback = Mail::send($data, $Automad);
@@ -54,9 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-md-12">
-                    <h1>@{ titrecontact | def ('Contact Us') }</h1>
+                    <h1>@{ titrecontact | def ('Contactez-nous') }</h1>
                     <ul class="breadcrumb">
-                        <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="/"><i class="fas fa-home"></i> Accueil</a></li>
                         <li>Contact</li>
                     </ul>
                 </div>
@@ -83,9 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="contact-style-one-info">
-                                <h2>@{ contacttitre1 | def ('Find Food Lounge') }</h2>
+                                <h2>@{ contacttitre1 | def ('Trouver un espace de restauration') }</h2>
                                 <p>
-                                    @{ contactdescription | def ('Plan upon yet way get cold spot its week. Almost do am or limits hearts. Resolve parties but why she shewing.') } 
+                                    @{ contactdescription | def ('Prévoir, et pourtant la manière d’obtenir un endroit froid cette semaine demeure. Je fais presque ou dépasse les limites du cœur. Elle règle les affaires, mais pourquoi montre-t-elle ainsi ?') } 
                                 </p>
                                 <ul>
                                     <li class="wow fadeInUp">
@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             <i class="fas fa-phone-alt"></i>
                                         </div>
                                         <div class="content">
-                                            <h5 class="title">Hotline</h5>
+                                            <h5 class="title">Assistance</h5>
                                             <a href="">@{ modalContact | def ('+44-20-7328-4499') }</a>
                                         </div>
                                     </li>
@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             <i class="fas fa-map-marker-alt"></i>
                                         </div>
                                         <div class="info">
-                                            <h5 class="title">Our Location</h5>
+                                            <h5 class="title">Notre emplacement</h5>
                                             <p>
                                                @{ modalAddress | def ('California, TX 70240') }
                                             </p>
@@ -113,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             <i class="fas fa-envelope-open-text"></i>
                                         </div>
                                         <div class="info">
-                                            <h5 class="title">Official Email</h5>
+                                            <h5 class="title">Email officiel</h5>
                                             <a href="mailto:@{ modalEmail | def ('support@validtheme.com') }">@{ modalEmail | def ('support@validtheme.com') }</a>
                                         </div>
                                     </li>
@@ -136,14 +136,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="col-lg-12">
                     <div class="contact-form-style-one">
                         <div class="heading text-center">
-                            <h5 class="sub-title"> @{ contacttitresection2titre | def ('Keep in Touch') }</h5>
-                            <h2 class="heading">@{ contacttitresection2titre2 | def ('Send us a Massage') }</h2>
+                            <h5 class="sub-title"> @{ contacttitresection2titre | def ('Restez en contact') }</h5>
+                            <h2 class="heading">@{ contacttitresection2titre2 | def ('Envoyez-nous un message') }</h2>
                         </div>
                         <form action="" method="POST" class="contact-form contact-form">
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <input class="form-control" id="name" name="name" placeholder="Name" type="text">
+                                        <input class="form-control" id="name" name="name" placeholder="Nom" type="text">
                                         <span class="alert-error"></span>
                                     </div>
                                 </div>
@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="form-group">
-                                        <input class="form-control" id="subject" name="subject" placeholder="Subject" type="text" required>
+                                        <input class="form-control" id="subject" name="subject" placeholder="Sujet" type="text" required>
                                         <span class="alert-error"></span>
                                     </div>
                                 </div>
@@ -165,7 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="form-group">
-                                        <input class="form-control" id="phone" name="phone" placeholder="Phone" type="text">
+                                        <input class="form-control" id="phone" name="phone" placeholder="Téléphone" type="text">
                                         <span class="alert-error"></span>
                                     </div>
                                 </div>
@@ -173,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group comments">
-                                        <textarea class="form-control" id="message" name="message" placeholder="Your Message *" required></textarea>
+                                        <textarea class="form-control" id="message" name="message" placeholder="Votre message *" required></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -181,7 +181,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="row">
                                 <div class="col-lg-12">
                                     <button type="submit" name="submit" id="submit">
-                                        <i class="fa fa-paper-plane"></i> Get in Touch
+                                        <i class="fa fa-paper-plane"></i> Contactez-nous
                                     </button>
                                 </div>
                             </div>

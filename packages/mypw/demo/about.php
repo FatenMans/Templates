@@ -8,13 +8,17 @@
 <@ set {
     bg: @{ imagesbackground | def('/packages/mypw/demo/assets/img/shape/1.jpg') }
 } @>
+
+<@ set {
+    imageabouts: @{ imagesaboutus | def('/packages/mypw/demo/assets/img/shape/1.jpg') }
+} @>
 <!-- Start Breadcrumb 
     ============================================= -->
     <div class="breadcrumb-area bg-cover text-center text-light" style="background-image: url('@{ bg }');">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-md-12">
-                    <h1>@{ modalaboutus | def ('About Us') }</h1>
+                    <h1>@{ modalaboutus | def ('À propos') }</h1>
                     <ul class="breadcrumb">
                         <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
                         <li>About</li>
@@ -30,13 +34,9 @@
         <div class="container">
             <div class="row align-center">
                 <div class="col-lg-6">
-                    <div class="thumb-style-one">
-                        <@ filelist { glob: @{ imagesaboutus | def('*.jpg, *.png') }, sort: 'asc' } @>
-						<@ foreach in filelist { width: 1000 } @> 
-                             <img class="wow fadeInUp" src="@{ :fileResized }" alt="@{ :basename }">
-							@{ :caption | markdown }
-						<@ end @>
-
+                    <div class="thumb-style-one"> 
+                             <img class="wow fadeInUp" src="@{ imageabouts }" alt="@{ :basename }">
+							 
                        
                         <div class="contact-card-one wow fadeInLeft" data-wow-delay="200ms">
                             <a href="tel:@{ aboutustel | def ('+473337890') }">
@@ -44,7 +44,7 @@
                                     <i class="fa fa-phone"></i>
                                 </div>
                                 <div class="info">
-                                    <span>@{ aboutusservices | def ('HOTLINE 24/7') }</span>
+                                    <span>@{ aboutusservices | def ('Assistance 24h/24, 7j/7') }</span>
                                     <h4>@{ aboutustel | def ('+473337890') }</h4>
                                 </div>
                             </a>
@@ -53,10 +53,10 @@
                 </div>
                 <div class="col-lg-5 offset-lg-1">
                     <div class="about-style-one-info">
-                        <h4 class="sub-heading">@{ aboutustitre | def ('Our Story') }</h4>
-                        <h2 class="title split-text">@{ aboutustitreh2 | def ('Until I discovered cooking I was never really interested in anything') }</h2>
+                        <h4 class="sub-heading">@{ aboutustitre | def ('Notre histoire') }</h4>
+                        <h2 class="title split-text">@{ aboutustitreh2 | def ('Jusqu’à ce que je découvre la cuisine, rien ne m’avait vraiment intéressé.') }</h2>
                         <div class="content mt-50">
-                            <p class="split-text"> @{ aboutusdescription | def ('The first restaurant proprietor is believed to have been one A. Boulanger, a soup vendor, who opened his business in Paris in 1765. The sign above his door advertised restoratives, or restaurants, referring to the soups and broths available within.') }
+                            <p class="split-text"> @{ aboutusdescription | def ('On pense que le premier propriétaire de restaurant fut un certain A. Boulanger, un vendeur de soupe, qui ouvrit son établissement à Paris en 1765. L’enseigne au-dessus de sa porte annonçait des “restauratifs”, ou “restaurants”, faisant référence aux soupes et bouillons proposés à l’intérieur.') }
                                 
                             </p>
                         </div>
