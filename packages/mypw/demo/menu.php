@@ -1,5 +1,4 @@
 <?php defined('AUTOMAD') or die('Direct access not permitted!'); ?>
-<@ snippets/header.php @>
 
 <?php
 require_once AM_BASE_DIR . AM_DIR_SHARED . '/lang.php';
@@ -31,7 +30,7 @@ foreach ($languageDefinitions as $definition) {
 }
 
 if (!$languages) {
-    $languages = ['fr' => 'Français', 'en' => 'English'];
+    $languages = ['fr' => 'Franï¿½ais', 'en' => 'English'];
 }
 
 $languageCodes = array_keys($languages);
@@ -91,11 +90,13 @@ $slugSource = function ($value) use ($slugify, $languageCodes) {
     }
     return $slugify($value ?? '');
 };
-?>
-
+?> 
+<@ snippets/header.php @> 
 <@ set {
   bg: @{ imagesbackgroundMenu | def('/packages/mypw/demo/assets/img/shape/1.jpg') }
 } @>
+<!-- Start Breadcrumb 
+    ============================================= -->
 <div class="breadcrumb-area bg-cover text-center text-light" style="background-image: url('@{ bg }');">
     <div class="container">
         <div class="row">
